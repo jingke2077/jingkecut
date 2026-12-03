@@ -1,0 +1,22 @@
+{
+  "name": "jingkecut",
+  "version": "1.0.0",
+  "description": "Zero-jitter Remotion motion-design component kit with 4 visual styles, 8 hot-swappable color palettes, and 4 aspect ratios.",
+  "homepage": "https://jingkestudy.cn",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jingke2077/jingkecut.git"
+  },
+  "private": false,
+  "license": "MIT",
+  "scripts": {
+    "studio": "remotion studio src/index.tsx",
+    "render:demo": "remotion render src/index.tsx DEMO-SHOWCASE out/demo.mp4 --image-format=png --pixel-format=yuv420p --crf=15 --color-space=bt709"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  }
+}
