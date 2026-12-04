@@ -4,13 +4,14 @@ import {
   Audio,
   OffthreadVideo,
   Sequence,
+  interpolate,
   spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
 import { FONT, SpringIn } from '../lib/primitives';
-import { composeTheme } from '../lib/themes';
+import { composeTheme, type ThemeTokens } from '../lib/themes';
 import {
   ActionChecklistCTA,
   AnimatedLineChart,
@@ -46,7 +47,7 @@ import {
   UglyPPTCrashMockup,
   ViralSplitOpener,
 } from '../components';
-import type { PipMode, ShotPlan, VideoPlan } from './schema';
+import type { PipMode, ShotBackdropOverride, ShotPlan, TransitionType, VideoPlan } from './schema';
 
 const FontLoader: React.FC = () => (
   <style>{`* { box-sizing: border-box; }`}</style>
@@ -88,6 +89,18 @@ const COMPONENT_MAP: Record<string, React.FC<any>> = {
   Orbit3DMatrix,
 };
 
+function resolveBackdrop(
+  shot: ShotPlan,
+  metaMode: 'solid' | 'aroll-bokeh'
+): Exclude<ShotBackdropOverride, 'inherit'> {
+  if (shot.backdrop && shot.backdrop !== 'inherit') return shot.backdrop;
+  if (metaMode === 'aroll-bokeh') {
+    if (shot.pipMode === 'full' || shot.component === 'None') return 'aroll-clear';
+    return 'aroll-bokeh';
+  }
+  return 'solid';
+}
+
 function getPipRect(mode: PipMode, w: number, h: number) {
   const isVert = h > w;
   const pipSize = isVert ? 216 : 210;
@@ -121,11 +134,102 @@ function getPipRect(mode: PipMode, w: number, h: number) {
   }
 }
 
+/**
+ * Parameterized A-Roll Live Bokeh Backdrop Spine:
+ * Keeps the talking-head video continuous underneath B-roll floating cards with smooth blur/focus transitions.
+ * Per-shot backdrop override ('solid' | 'aroll-bokeh' | 'aroll-clear') adjusts cleanly to spoken content.
+ */
+const ArollBokehBackdrop: React.FC<{
+  plan: VideoPlan;
+  theme: ThemeTokens;
+}> = ({ plan, theme }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const metaMode = plan.meta.backdropMode ?? 'solid';
+  const defaultBlur = plan.meta.bokehBlurPx ?? 24;
+  const defaultDim = plan.meta.bokehDim ?? 0.42;
+  const defaultTransFrames = plan.meta.defaultTransitionFrames ?? 12;
+
+  const sec = frame / fps;
+  let curIdx = plan.shots.findIndex((s) => sec >= s.startSec && sec < s.endSec);
+  if (curIdx < 0) curIdx = Math.max(0, plan.shots.length - 1);
+  const curShot = plan.shots[curIdx];
+  const prevShot = curIdx > 0 ? plan.shots[curIdx - 1] : curShot;
+
+  const curBd = curShot ? resolveBackdrop(curShot, metaMode) : 'solid';
+  const prevBd = prevShot ? resolveBackdrop(prevShot, metaMode) : 'solid';
+
+  const curStart = curShot ? Math.round(curShot.startSec * fps) : 0;
+  const tf = Math.max(4, curShot?.transitionFrames ?? defaultTransFrames);
+  const local = frame - curStart;
+  const t =
+    curIdx === 0 || curBd === prevBd || local >= tf
+      ? 1
+      : interpolate(local, [0, tf], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+  const blurFor = (bd: Exclude<ShotBackdropOverride, 'inherit'>, s?: ShotPlan) =>
+    bd === 'aroll-bokeh' ? (s?.blurPx ?? defaultBlur) : 0;
+  const dimFor = (bd: Exclude<ShotBackdropOverride, 'inherit'>) =>
+    bd === 'aroll-bokeh' ? defaultDim : 0;
+  const solidOpFor = (bd: Exclude<ShotBackdropOverride, 'inherit'>) => (bd === 'solid' ? 1 : 0);
+
+  const blurPx = blurFor(prevBd, prevShot) + (blurFor(curBd, curShot) - blurFor(prevBd, prevShot)) * t;
+  const dimOp = dimFor(prevBd) + (dimFor(curBd) - dimFor(prevBd)) * t;
+  const solidOp = solidOpFor(prevBd) + (solidOpFor(curBd) - solidOpFor(prevBd)) * t;
+
+  const usesLiveAroll =
+    Boolean(plan.meta.speakerVideo) &&
+    (metaMode === 'aroll-bokeh' || plan.shots.some((s) => s.backdrop === 'aroll-bokeh' || s.backdrop === 'aroll-clear'));
+
+  return (
+    <AbsoluteFill style={{ zIndex: 1, pointerEvents: 'none' }}>
+      {/* Continuous Live A-Roll Depth-of-Field Layer */}
+      {usesLiveAroll && plan.meta.speakerVideo && (
+        <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: '#0B0E18' }}>
+          <OffthreadVideo
+            src={staticFile(plan.meta.speakerVideo)}
+            muted
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center 46%',
+              transform: blurPx > 0.5 ? 'scale(1.08)' : 'none',
+              filter: blurPx > 0.5 ? `blur(${blurPx.toFixed(1)}px)` : 'none',
+            }}
+          />
+          {dimOp > 0.005 && (
+            <AbsoluteFill
+              style={{
+                background: `radial-gradient(circle at 50% 45%, rgba(8,12,24,${(dimOp * 0.72).toFixed(3)}) 0%, rgba(8,12,24,${Math.min(0.88, dimOp * 1.25).toFixed(3)}) 100%)`,
+              }}
+            />
+          )}
+        </AbsoluteFill>
+      )}
+
+      {/* Solid Theme Canvas Veil (cross-fades cleanly when backdrop='solid') */}
+      {solidOp > 0.005 && (
+        <AbsoluteFill
+          style={{
+            opacity: solidOp,
+            backgroundColor: theme.bg,
+            backgroundImage: `radial-gradient(${theme.accent}1A 1.5px, transparent 1.5px)`,
+            backgroundSize: '30px 30px',
+          }}
+        />
+      )}
+    </AbsoluteFill>
+  );
+};
+
 const AutoSpeakerPiP: React.FC<{
   videoSrc: string;
   shots: ShotPlan[];
   primaryColor: string;
-}> = ({ videoSrc, shots, primaryColor }) => {
+  backdropMode: 'solid' | 'aroll-bokeh';
+}> = ({ videoSrc, shots, primaryColor, backdropMode }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const sec = frame / fps;
@@ -135,15 +239,21 @@ const AutoSpeakerPiP: React.FC<{
   const curShot = shots[curIdx];
   const prevShot = curIdx > 0 ? shots[curIdx - 1] : curShot;
 
+  // When aroll-clear is already rendering full sharp A-roll on the backdrop spine, avoid double-rendering full PiP
+  const curBd = resolveBackdrop(curShot, backdropMode);
+  const effectiveCurMode: PipMode = curBd === 'aroll-clear' && curShot.pipMode === 'full' ? 'hidden' : curShot.pipMode;
+  const prevBd = resolveBackdrop(prevShot, backdropMode);
+  const effectivePrevMode: PipMode = prevBd === 'aroll-clear' && prevShot.pipMode === 'full' ? 'hidden' : prevShot.pipMode;
+
   const shotStartFrame = Math.round(curShot.startSec * fps);
   const local = frame - shotStartFrame;
   const t =
-    curIdx === 0 || curShot.pipMode === prevShot.pipMode || local >= 22
+    curIdx === 0 || effectiveCurMode === effectivePrevMode || local >= 22
       ? 1
       : spring({ frame: Math.max(0, local), fps, config: { damping: 16, stiffness: 165, mass: 0.88 } });
 
-  const fromR = getPipRect(prevShot.pipMode, width, height);
-  const toR = getPipRect(curShot.pipMode, width, height);
+  const fromR = getPipRect(effectivePrevMode, width, height);
+  const toR = getPipRect(effectiveCurMode, width, height);
   const arc = fromR.isCircle && toR.isCircle && fromR.left !== toR.left ? Math.sin(t * Math.PI) * -42 : 0;
 
   const left = Math.round(fromR.left + (toR.left - fromR.left) * t);
@@ -168,12 +278,12 @@ const AutoSpeakerPiP: React.FC<{
         borderRadius: radius,
         overflow: 'hidden',
         opacity,
-        zIndex: isCircle || isCam ? 60 : curShot.pipMode === 'center-stage' ? 40 : 12,
+        zIndex: isCircle || isCam ? 60 : effectiveCurMode === 'center-stage' ? 40 : 12,
         border: isCircle
           ? '5px solid #FFFFFF'
           : isCam
           ? `3px solid ${primaryColor}`
-          : curShot.pipMode === 'full'
+          : effectiveCurMode === 'full'
           ? 'none'
           : '4px solid #FFFFFF',
         boxShadow: isCircle || isCam
@@ -217,6 +327,147 @@ const AutoSpeakerPiP: React.FC<{
   );
 };
 
+/**
+ * Parameterized Shot Transition Wrapper (Base Open-Source Edition: cut | bokeh-float | slide-push).
+ * Smooth physical entry + exit momentum with hard-locked zero-jitter steady state.
+ */
+const ShotStageWrapper: React.FC<{
+  shot: ShotPlan;
+  theme: ThemeTokens;
+  nominalDur: number;
+  exitOverlap: number;
+  transition: TransitionType;
+  transFrames: number;
+  isLast: boolean;
+}> = ({ shot, theme, nominalDur, exitOverlap, transition, transFrames, isLast }) => {
+  const frame = useCurrentFrame(); // local 0 .. nominalDur + exitOverlap
+  const { fps } = useVideoConfig();
+
+  const isVert = theme.aspect.isVertical;
+  const isSplit = shot.pipMode === 'split-bottom';
+  const isTopPortrait = shot.pipMode === 'top-portrait';
+  const padTop = isTopPortrait ? Math.round(theme.aspect.height * 0.5) : isSplit ? 42 : isVert ? 66 : 56;
+  const padBottom = isSplit ? Math.round(theme.aspect.height * 0.65) : isTopPortrait ? 190 : isVert ? 430 : 220;
+  const padX = isVert ? 52 : 88;
+
+  const tf = Math.max(4, transFrames);
+  const enterSettled = transition === 'cut' || frame >= tf;
+  const enterP = enterSettled
+    ? 1
+    : spring({ frame, fps, config: { damping: 16, stiffness: 190, mass: 0.8 } });
+
+  const isExiting = !isLast && exitOverlap > 0 && frame >= nominalDur;
+  const exitP = isExiting
+    ? interpolate(frame, [nominalDur, nominalDur + exitOverlap], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+    : 0;
+
+  let opacity = 1;
+  let transform: string | undefined = undefined;
+
+  if (transition === 'bokeh-float') {
+    if (!enterSettled) {
+      opacity = enterP;
+      transform = `translateY(${Math.round(28 * (1 - enterP))}px) scale(${(0.96 + 0.04 * enterP).toFixed(4)})`;
+    } else if (isExiting) {
+      opacity = 1 - exitP;
+      transform = `translateY(${Math.round(-18 * exitP)}px) scale(${(1 - 0.04 * exitP).toFixed(4)})`;
+    }
+  } else if (transition === 'slide-push') {
+    if (!enterSettled) {
+      opacity = Math.min(1, enterP * 1.25);
+      transform = `translateX(${Math.round(140 * (1 - enterP))}px)`;
+    } else if (isExiting) {
+      opacity = 1 - exitP;
+      transform = `translateX(${Math.round(-140 * exitP)}px)`;
+    }
+  }
+
+  const Comp = shot.component === 'None' ? null : COMPONENT_MAP[shot.component] ?? PainStrikeCard;
+
+  return (
+    <AbsoluteFill
+      style={{
+        zIndex: isExiting ? 22 : 25,
+        padding: `${padTop}px ${padX}px ${padBottom}px`,
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: isSplit || isTopPortrait ? 'flex-start' : 'center',
+        opacity,
+        transform,
+        pointerEvents: 'none',
+      }}
+    >
+      {/* Optional Floating Glass Chapter Pill Anchor */}
+      {shot.chapterPill && (
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 18 }}>
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              padding: '8px 22px',
+              borderRadius: 999,
+              backgroundColor: 'rgba(15, 23, 42, 0.82)',
+              border: `1.5px solid ${theme.accent}AA`,
+              boxShadow: '0 10px 28px rgba(0,0,0,0.34)',
+              color: '#FFFFFF',
+              fontSize: isVert ? 22 : 20,
+              fontWeight: 900,
+              letterSpacing: '0.03em',
+            }}
+          >
+            <span style={{ width: 9, height: 9, borderRadius: '50%', backgroundColor: theme.accent }} />
+            {shot.chapterPill}
+          </span>
+        </div>
+      )}
+
+      {(shot.eyebrow || shot.heading) && (
+        <SpringIn delay={2} dy={18} style={{ marginBottom: 22 }}>
+          {shot.eyebrow && (
+            <span
+              style={{
+                display: 'inline-block',
+                padding: '6px 16px',
+                borderRadius: 999,
+                backgroundColor: theme.accentSoft,
+                color: theme.accent,
+                fontSize: isVert ? 20 : 18,
+                fontWeight: 900,
+                marginBottom: 10,
+              }}
+            >
+              {shot.eyebrow}
+            </span>
+          )}
+          {shot.heading && (
+            <div
+              style={{
+                fontSize: isVert ? 50 : 48,
+                fontWeight: 900,
+                lineHeight: 1.18,
+                color: theme.ink,
+                letterSpacing: '-0.02em',
+              }}
+            >
+              {shot.heading}
+              {shot.highlight && (
+                <span style={{ color: theme.accent, marginLeft: 6 }}>{shot.highlight}</span>
+              )}
+            </div>
+          )}
+        </SpringIn>
+      )}
+
+      {Comp && (
+        <SpringIn delay={6} dy={16}>
+          <Comp {...shot.props} theme={theme} />
+        </SpringIn>
+      )}
+    </AbsoluteFill>
+  );
+};
+
 export const JsonStoryboardRenderer: React.FC<{ plan: VideoPlan }> = ({ plan }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -225,17 +476,22 @@ export const JsonStoryboardRenderer: React.FC<{ plan: VideoPlan }> = ({ plan }) 
   const isVert = theme.aspect.isVertical;
   const activeSub = plan.subtitles.find((c) => sec >= c.startSec && sec <= c.endSec);
 
+  const metaBackdrop = plan.meta.backdropMode ?? 'solid';
+  const defaultTransition: TransitionType = plan.meta.defaultTransition ?? 'bokeh-float';
+  const defaultTransFrames = plan.meta.defaultTransitionFrames ?? 12;
+
   return (
     <AbsoluteFill
       style={{
         backgroundColor: theme.bg,
-        backgroundImage: `radial-gradient(${theme.accent}1A 1.5px, transparent 1.5px)`,
-        backgroundSize: '30px 30px',
         fontFamily: `'JingkeNoto', ${FONT}`,
         overflow: 'hidden',
       }}
     >
       <FontLoader />
+
+      {/* Parameterized Backdrop Spine (Solid Theme Canvas OR Live A-Roll Depth-of-Field Bokeh!) */}
+      <ArollBokehBackdrop plan={plan} theme={theme} />
 
       {/* Audio Tracks */}
       {plan.meta.voiceAudio && <Audio src={staticFile(plan.meta.voiceAudio)} volume={1.0} />}
@@ -243,83 +499,43 @@ export const JsonStoryboardRenderer: React.FC<{ plan: VideoPlan }> = ({ plan }) 
         <Audio src={staticFile(plan.meta.bgmAudio)} volume={plan.meta.bgmVolume ?? 0.48} />
       )}
 
-      {/* Persistent Speaker PiP */}
+      {/* Persistent Flexible Speaker PiP */}
       {plan.meta.speakerVideo && (
         <AutoSpeakerPiP
           videoSrc={plan.meta.speakerVideo}
           shots={plan.shots}
           primaryColor={theme.accent}
+          backdropMode={metaBackdrop}
         />
       )}
 
-      {/* Data-Driven Shot Sequences */}
-      {plan.shots.map((shot) => {
+      {/* Data-Driven Shot Sequences with Smooth Overlapping Entry/Exit Transitions */}
+      {plan.shots.map((shot, idx) => {
         const from = Math.round(shot.startSec * fps);
-        const dur = Math.max(15, Math.round((shot.endSec - shot.startSec) * fps));
-        const Comp = COMPONENT_MAP[shot.component] ?? PainStrikeCard;
-        const isSplit = shot.pipMode === 'split-bottom';
-        const isTopPortrait = shot.pipMode === 'top-portrait';
-        const padTop = isTopPortrait ? Math.round(theme.aspect.height * 0.50) : isSplit ? 42 : isVert ? 66 : 56;
-        const padBottom = isSplit ? Math.round(theme.aspect.height * 0.65) : isTopPortrait ? 190 : isVert ? 430 : 220;
-        const padX = isVert ? 52 : 88;
+        const nominalDur = Math.max(15, Math.round((shot.endSec - shot.startSec) * fps));
+        const trans: TransitionType = shot.transition ?? defaultTransition;
+        const tf = shot.transitionFrames ?? defaultTransFrames;
+        const isLast = idx === plan.shots.length - 1;
+        const nextShot = !isLast ? plan.shots[idx + 1] : null;
+        const nextTrans = nextShot ? nextShot.transition ?? defaultTransition : 'cut';
+        const exitOverlap = !isLast && nextTrans !== 'cut' ? Math.min(12, Math.max(6, tf - 2)) : 0;
 
         return (
-          <Sequence key={shot.id} from={from} durationInFrames={dur}>
+          <Sequence key={shot.id} from={from} durationInFrames={nominalDur + exitOverlap}>
             {shot.sfx && (
               <Sequence from={0} durationInFrames={45}>
                 <Audio src={staticFile(`audio/sfx/${shot.sfx}.wav`)} volume={0.74} />
               </Sequence>
             )}
-            <AbsoluteFill
-              style={{
-                zIndex: 25,
-                padding: `${padTop}px ${padX}px ${padBottom}px`,
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: isSplit || isTopPortrait ? 'flex-start' : 'center',
-              }}
-            >
-              {(shot.eyebrow || shot.heading) && (
-                <SpringIn delay={2} dy={20} style={{ marginBottom: 24 }}>
-                  {shot.eyebrow && (
-                    <span
-                      style={{
-                        display: 'inline-block',
-                        padding: '6px 16px',
-                        borderRadius: 999,
-                        backgroundColor: theme.accentSoft,
-                        color: theme.accent,
-                        fontSize: isVert ? 20 : 18,
-                        fontWeight: 900,
-                        marginBottom: 10,
-                      }}
-                    >
-                      {shot.eyebrow}
-                    </span>
-                  )}
-                  {shot.heading && (
-                    <div
-                      style={{
-                        fontSize: isVert ? 50 : 48,
-                        fontWeight: 900,
-                        lineHeight: 1.18,
-                        color: theme.ink,
-                        letterSpacing: '-0.02em',
-                      }}
-                    >
-                      {shot.heading}
-                      {shot.highlight && (
-                        <span style={{ color: theme.accent, marginLeft: 6 }}>{shot.highlight}</span>
-                      )}
-                    </div>
-                  )}
-                </SpringIn>
-              )}
-
-              <SpringIn delay={10} dy={24}>
-                <Comp {...shot.props} theme={theme} />
-              </SpringIn>
-            </AbsoluteFill>
+            <ShotStageWrapper
+              shot={shot}
+              theme={theme}
+              nominalDur={nominalDur}
+              exitOverlap={exitOverlap}
+              transition={trans}
+              transFrames={tf}
+              isLast={isLast}
+            />
           </Sequence>
         );
       })}

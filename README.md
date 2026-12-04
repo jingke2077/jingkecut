@@ -4,7 +4,7 @@
 
 **零抖动、可热换肤的 Remotion AI 口播动效组件库与主题引擎**
 
-**8 套**视觉风格骨架 × **8 套**热插拔主色组 × **4 种**标准画幅 × **33 个（6 大 AI 语义分类）**零抖动组件 × **JSON 驱动一键渲染引擎（`v1.5`）**
+**8 套**视觉风格骨架 × **8 套**热插拔主色组 × **4 种**标准画幅 × **33 个（6 大 AI 语义分类）**零抖动组件 × **全参数化 A/B Roll 景深衔接 JSON 引擎（`v1.6`）**
 
 [![Live Demo](https://img.shields.io/badge/🌐_在线预览与调参台-jingkestudy.cn-4F46E5?style=for-the-badge)](https://jingkestudy.cn)
 [![JUKU English](https://img.shields.io/badge/📘_作者自研-句趣英语系统-F97316?style=for-the-badge)](https://english.jingkestudy.cn)

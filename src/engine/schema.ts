@@ -33,7 +33,16 @@ export type ComponentName =
   | 'PixelRpgDialog'
   | 'CyberHudOverlay'
   | 'PixelAdventureStage'
-  | 'Orbit3DMatrix';
+  | 'Orbit3DMatrix'
+  | 'None';
+
+export type BackdropMode = 'solid' | 'aroll-bokeh';
+
+export type ShotBackdropOverride = 'inherit' | 'solid' | 'aroll-bokeh' | 'aroll-clear';
+
+export type TransitionType = 'cut' | 'bokeh-float' | 'slide-push';
+
+export type ShotRole = 'a-roll' | 'b-roll' | 'hybrid';
 
 export type PipMode =
   | 'full'
@@ -69,6 +78,12 @@ export interface ShotPlan {
   startSec: number;
   endSec: number;
   pipMode: PipMode;
+  role?: ShotRole;
+  backdrop?: ShotBackdropOverride;
+  blurPx?: number;
+  transition?: TransitionType;
+  transitionFrames?: number;
+  chapterPill?: string;
   eyebrow?: string;
   heading?: string;
   highlight?: string;
@@ -83,6 +98,12 @@ export interface SubtitleCue {
   text: string;
 }
 
+export interface PacingTarget {
+  minArollPct?: number;
+  maxArollPct?: number;
+  maxAvgShotSec?: number;
+}
+
 export interface VideoPlan {
   meta: {
     title: string;
@@ -94,6 +115,12 @@ export interface VideoPlan {
     voiceAudio?: string;
     bgmAudio?: string;
     bgmVolume?: number;
+    backdropMode?: BackdropMode;
+    bokehBlurPx?: number;
+    bokehDim?: number;
+    defaultTransition?: TransitionType;
+    defaultTransitionFrames?: number;
+    pacingTarget?: PacingTarget;
   };
   subtitles: SubtitleCue[];
   shots: ShotPlan[];

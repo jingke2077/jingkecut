@@ -36,6 +36,8 @@ def main():
     valid_palettes = set(reg["palettes"])
     valid_aspects = set(reg["aspects"])
     valid_pips = set(reg["pipModes"].keys())
+    valid_backdrops = {"inherit", "solid", "aroll-bokeh", "aroll-clear"}
+    valid_transitions = set(reg.get("transitions", {"cut": "", "bokeh-float": "", "slide-push": ""}).keys())
     comp_map = {c["id"]: c for c in reg["components"]}
 
     with open(path, "r", encoding="utf-8") as f:
@@ -72,6 +74,10 @@ def main():
     aspect = meta.get("aspect")
     if aspect not in valid_aspects:
         errors.append(f"[META] 无效 aspect: {aspect}，可选: {sorted(valid_aspects)}")
+    if meta.get("backdropMode") and meta["backdropMode"] not in ("solid", "aroll-bokeh"):
+        errors.append(f"[META] 无效 backdropMode: {meta['backdropMode']}，可选: ['aroll-bokeh', 'solid']")
+    if meta.get("defaultTransition") and meta["defaultTransition"] not in valid_transitions:
+        errors.append(f"[META] 无效 defaultTransition: {meta['defaultTransition']}，可选: {sorted(valid_transitions)}")
 
     shots = data.get("shots", [])
     if not shots:
@@ -80,15 +86,21 @@ def main():
     fps = int(meta.get("fps", 30))
     prev_end = 0.0
     circle_streak = 0
+    aroll_sec = 0.0
     for i, s in enumerate(shots):
         sid = s.get("id", f"shot_{i}")
         comp = s.get("component")
-        if comp not in comp_map:
-            errors.append(f"[{sid}] 未知组件 '{comp}'，请从 registry/components.json 的 {len(comp_map)} 个分类组件中选择")
-        else:
+        if comp != "None" and comp not in comp_map:
+            errors.append(f"[{sid}] 未知组件 '{comp}'，请从 registry/components.json 的 {len(comp_map)} 个分类组件中选择（或纯口播填 'None'）")
+        elif comp in comp_map:
             supported = comp_map[comp].get("supportedAspects", [])
             if aspect in valid_aspects and supported and aspect not in supported:
                 warnings.append(f"[{sid}] 组件 '{comp}' 推荐画幅为 {supported}，当前项目为 {aspect}")
+
+        if s.get("backdrop") and s["backdrop"] not in valid_backdrops:
+            errors.append(f"[{sid}] 无效 backdrop '{s['backdrop']}'，可选: {sorted(valid_backdrops)}")
+        if s.get("transition") and s["transition"] not in valid_transitions:
+            errors.append(f"[{sid}] 无效 transition '{s['transition']}'，可选: {sorted(valid_transitions)}")
 
         pip = s.get("pipMode")
         if pip not in valid_pips:
@@ -106,12 +118,24 @@ def main():
         if i > 0 and abs(st - prev_end) > 0.25:
             errors.append(f"[{sid}] 与上一镜时间不连续: prevEnd={prev_end}, startSec={st}")
 
+        role = s.get("role")
+        if role == "a-roll" or (role is None and (pip == "full" or comp == "None")):
+            aroll_sec += max(0.0, ed - st)
+
         shot_frames = max(1, int(round((ed - st) * fps)))
         props = s.get("props") or {}
         for k, v in props.items():
             if k.endswith("Frame") and isinstance(v, (int, float)) and v >= shot_frames:
                 errors.append(f"[{sid}] props.{k}={v} 超过本镜总帧数 {shot_frames}（请填帧数而非毫秒，建议填 {max(10, shot_frames // 3)}）")
         prev_end = ed
+
+    aroll_pct = (aroll_sec / prev_end * 100.0) if prev_end > 0 else 0.0
+    avg_shot = (prev_end / len(shots)) if shots else 0.0
+    pacing_cfg = meta.get("pacingTarget") or {}
+    if "minArollPct" in pacing_cfg and aroll_pct < float(pacing_cfg["minArollPct"]):
+        warnings.append(f"[PACING] 当前 A-Roll 占比 {aroll_pct:.1f}% 低于你设定的 minArollPct={pacing_cfg['minArollPct']}%")
+    if "maxAvgShotSec" in pacing_cfg and avg_shot > float(pacing_cfg["maxAvgShotSec"]):
+        warnings.append(f"[PACING] 平均每镜 {avg_shot:.1f}s 长于你设定的 maxAvgShotSec={pacing_cfg['maxAvgShotSec']}s")
 
     for w in warnings:
         print("  [WARN]", w)
@@ -123,7 +147,7 @@ def main():
         sys.exit(1)
 
     print(
-        f"[PASS] storyboard.json 校验通过！共 {len(shots)} 镜 ({prev_end:.2f}s)，"
+        f"[PASS] storyboard.json 校验通过！共 {len(shots)} 镜 ({prev_end:.2f}s，均镜 {avg_shot:.1f}s，A-Roll {aroll_pct:.0f}%)，"
         f"匹配 {len(comp_map)} 组件分类注册表，主题 {meta['style']} / {meta['palette']} / {aspect}，0 违禁链接。"
     )
 

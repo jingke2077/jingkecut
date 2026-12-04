@@ -1,6 +1,16 @@
 {
-  "version": "1.5.0",
-  "description": "JingkeCut AI-Native 6-Category Semantic Component Registry. Designed so any LLM (DeepSeek / Cursor / Claude / Trae) routes spoken cues to the exact right Remotion component in 2 hops: Spoken Intent -> Category -> Component + Props.",
+  "version": "1.6.0",
+  "description": "JingkeCut AI-Native 6-Category Semantic Component Registry + Parameterized A/B-Roll & Transition Engine. All backdrops, transitions, pacing ratios, and speaker modes are 100% parameter-driven per video and per shot.",
+  "backdropModes": {
+    "solid": "主题纯色/网格工作台背景（适合纯信息流、暗黑赛博、像素风等强风格世界观）",
+    "aroll-bokeh": "A-roll 实拍景深融底（底层真人不断流，B-roll 时按 bokehBlurPx 丝滑虚化，A-roll 时回焦清晰，彻底消除 PPT 切页感）",
+    "aroll-clear": "单镜覆写：保持底层实拍 0px 锐利清晰，适合纯 A-roll 呼吸或肩侧直叠 glass-overlay 气泡"
+  },
+  "transitions": {
+    "bokeh-float": "景深浮出：前镜微缩淡出 + 后镜浮上（最适合口播 ⇄ 悬浮卡片）",
+    "slide-push": "双镜推拉：前镜左推退场 + 后镜右推入场（带物理动量交叠）",
+    "cut": "干净利落硬切（适合快节奏卡点）"
+  },
   "styles": [
     "25d-product", "flat-editorial", "cartoon-playful", "ai-cyber",
     "pixel-retro", "notion-paper", "apple-keynote", "glass-os"

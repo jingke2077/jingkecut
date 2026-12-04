@@ -21,7 +21,23 @@
 
 ---
 
-## 二、灵动人物出镜（`pipMode` 选配建议）
+## 二、全参数化 A/B Roll 景深融底与镜间衔接（v1.6，按口播内容自由调参）
+
+所有底图与镜间衔接均可在 `meta`（全局默认）或单镜 `shots[i]`（单镜覆写）中用参数自由组合，**绝不写死**：
+
+- **底幕模式（`meta.backdropMode` / `shot.backdrop`）**：
+  - `aroll-bokeh`：底层真人实拍不断流，切进 B-roll 时自动按 `bokehBlurPx`（默认 `24`）平滑虚化，切回 A-roll 时丝滑回焦清晰，彻底消灭 PPT 切页感；
+  - `solid`：纯主题色/网格画布（适合赛博 HUD、像素游戏、3D 空间等强风格镜）；
+  - `aroll-clear`：单镜保持 0px 清晰实拍，配合 `component: "None"` 给观众口播呼吸感。
+- **镜间衔接（`meta.defaultTransition` / `shot.transition`）**：
+  - `bokeh-float`（景深浮出交叠，最配口播 ⇄ 悬浮卡片）
+  - `slide-push`（双镜物理推拉交叠）
+  - `cut`（干脆硬切）
+- **浮动章节锚点（`shot.chapterPill`）**：如 `"01 节奏"`，只在切大章节时配置即可。
+
+---
+
+## 三、灵动人物出镜（`pipMode` 选配建议）
 
 严禁全程只用 `circle-left` ⇄ `circle-right` 呆板横移！推荐按镜头情绪组合使用：
 - **`full`**：前 3 秒钩子 / 强情绪金句全屏近景；
