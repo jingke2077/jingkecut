@@ -161,12 +161,15 @@
     .qr-dual { grid-template-columns: 1fr; }
   }
 </style>
+<link rel="prefetch" href="index.html" />
+<link rel="prefetch" href="juku.html" />
+<link rel="prefetch" href="community.html" />
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="index.html">
-      <img src="assets/avatar.png" alt="jingke2077" />
+      <img decoding="async" src="assets/avatar.png" alt="jingke2077" />
       <span>jingke2077</span>
       <span class="brand-tag">AI 剪辑 & 独立开发</span>
     </a>
@@ -187,7 +190,7 @@
   <section class="profile-hero">
     <div>
       <div class="p-head">
-        <img class="p-ava" src="assets/avatar.png" alt="荆轲2077" />
+        <img decoding="async" class="p-ava" src="assets/avatar.png" alt="荆轲2077" />
         <div>
           <div class="p-name">荆轲2077</div>
           <div class="p-sub">资深 AI 产品经理 · 独立开发者 · 微信：荆轲与喵</div>
@@ -211,7 +214,7 @@
         <div>
           <span class="qr-pill">微信直连 · 咨询 / 合作 / 进群</span>
           <div class="qr-img-box">
-            <img src="assets/wechat_qr.jpg" alt="微信二维码：荆轲与喵" />
+            <img loading="lazy" decoding="async" src="assets/wechat_qr.jpg" alt="微信二维码：荆轲与喵" />
           </div>
           <div class="qr-cap">微信：荆轲与喵</div>
           <div class="qr-sub">点击可放大二维码</div>
@@ -223,7 +226,7 @@
         <div>
           <span class="qr-pill">抖音主页 · 一线 AI 实战分享</span>
           <div class="qr-img-box dy-crop">
-            <img src="assets/douyin_qr.jpg" alt="抖音二维码：@荆轲2077" />
+            <img loading="lazy" decoding="async" src="assets/douyin_qr.jpg" alt="抖音二维码：@荆轲2077" />
           </div>
           <div class="qr-cap">@荆轲2077</div>
           <div class="qr-sub">抖音号：74014711 · 点击看完整码</div>
@@ -325,7 +328,7 @@
   <div class="lb" id="lb" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="lb-box">
       <div class="lb-head"><strong id="lbTitle"></strong><button class="lb-close" onclick="document.getElementById('lb').classList.remove('open')">关闭</button></div>
-      <img id="lbImg" src="" alt="" />
+      <img loading="lazy" decoding="async" id="lbImg" src="" alt="" />
     </div>
   </div>
 

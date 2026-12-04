@@ -205,12 +205,15 @@
     .photo-card.featured { grid-column: span 1; }
   }
 </style>
+<link rel="prefetch" href="index.html" />
+<link rel="prefetch" href="juku.html" />
+<link rel="prefetch" href="contact.html" />
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="index.html">
-      <img src="assets/avatar.png" alt="jingke2077" />
+      <img decoding="async" src="assets/avatar.png" alt="jingke2077" />
       <span>jingke2077</span>
       <span class="brand-tag">AI 剪辑 & 独立开发</span>
     </a>
@@ -253,7 +256,7 @@
 
     <div class="qr-card" onclick="openLb('扫码添加 17 群群主 · 荆轲与喵（备注「AI社群」）', 'assets/wechat_qr.jpg')">
       <div class="qr-badge">扫码进群 · 智能体先锋队 17 群</div>
-      <img src="assets/wechat_qr.jpg" alt="微信二维码：荆轲与喵" />
+      <img loading="lazy" decoding="async" src="assets/wechat_qr.jpg" alt="微信二维码：荆轲与喵" />
       <div class="cap">微信：荆轲与喵（17 群群主）</div>
       <div class="sub">点击可放大二维码 · 微信扫一扫添加</div>
       <div class="hint">添加请备注「AI社群」或「先锋队」，第一时间拉你进群</div>
@@ -287,7 +290,7 @@
       <h3>📺 往期大神线上分享精华合集（持续每周更新）</h3>
       <span class="replay-badge">全员实战派 · 真实落地复盘</span>
     </div>
-    <img class="replay-shot" src="assets/community/online_replays.jpg" alt="往期大神线上分享精华合集" onclick="openLb('往期大神线上分享精华合集', 'assets/community/online_replays.jpg')" />
+    <img loading="lazy" decoding="async" class="replay-shot" src="assets/community/online_replays.jpg" alt="往期大神线上分享精华合集" onclick="openLb('往期大神线上分享精华合集', 'assets/community/online_replays.jpg')" />
     <div class="topic-chips">
       <span class="tchip">💡 张沐：一个 AI 单品单月成交约 180 万</span>
       <span class="tchip">🧠 孙老师：用了 AI 大半年，我的大脑被塞满了</span>
@@ -304,7 +307,7 @@
   <div class="poster-grid">
     <div class="poster-card" onclick="openLb('线上专题分享 · 灰叔《AI 时代之道：2027 生存信息差》', 'assets/community/poster_online_huishu.jpg')">
       <div class="poster-img-wrap">
-        <img src="assets/community/poster_online_huishu.jpg" alt="线上分享海报：AI时代之道 2027生存信息差" />
+        <img loading="lazy" decoding="async" src="assets/community/poster_online_huishu.jpg" alt="线上分享海报：AI时代之道 2027生存信息差" />
       </div>
       <div class="poster-meta">
         <strong>每周线上分享 · 高维信息差</strong>
@@ -315,7 +318,7 @@
 
     <div class="poster-card" onclick="openLb('杭州线下交流 · 《一起聊聊，AI 怎么用》', 'assets/community/poster_hangzhou.jpg')">
       <div class="poster-img-wrap">
-        <img src="assets/community/poster_hangzhou.jpg" alt="杭州线下交流海报：一起聊聊AI怎么用" />
+        <img loading="lazy" decoding="async" src="assets/community/poster_hangzhou.jpg" alt="杭州线下交流海报：一起聊聊AI怎么用" />
       </div>
       <div class="poster-meta">
         <strong>杭州线下交流 · 五位讲者全天场</strong>
@@ -326,7 +329,7 @@
 
     <div class="poster-card" onclick="openLb('智能体先锋队 · 深圳 AI 线下沙龙', 'assets/community/poster_shenzhen.jpg')">
       <div class="poster-img-wrap contain">
-        <img src="assets/community/poster_shenzhen.jpg" alt="深圳AI线下沙龙海报" />
+        <img loading="lazy" decoding="async" src="assets/community/poster_shenzhen.jpg" alt="深圳AI线下沙龙海报" />
       </div>
       <div class="poster-meta">
         <strong>深圳 AI 线下沙龙 · 小规模深聊</strong>
@@ -340,31 +343,31 @@
   <div class="sec-title">三、全国线下闭门会与群友交流实景（点击放大）</div>
   <div class="photo-grid">
     <div class="photo-card featured" onclick="openLb('智能体先锋队 · 线下闭门会（Codex & Claude Code 实战派合影）', 'assets/community/offline_closed_codex.jpg')">
-      <img src="assets/community/offline_closed_codex.jpg" alt="智能体先锋队线下闭门会 Codex Claude Code 合影" />
+      <img loading="lazy" decoding="async" src="assets/community/offline_closed_codex.jpg" alt="智能体先锋队线下闭门会 Codex Claude Code 合影" />
       <div class="photo-cap">智能体先锋队 · 线下闭门会（Codex / Claude Code 专场合影）</div>
       <div class="photo-sub">手持 Codex、Claude Code、「珍惜 Token」手牌，共探智能体落地应用新机会。</div>
     </div>
 
     <div class="photo-card" onclick="openLb('线下圆桌实操 · 带着电脑现场共创', 'assets/community/offline_workshop.jpg')">
-      <img src="assets/community/offline_workshop.jpg" alt="线下圆桌实操讨论" />
+      <img loading="lazy" decoding="async" src="assets/community/offline_workshop.jpg" alt="线下圆桌实操讨论" />
       <div class="photo-cap">圆桌实操共创 · 面对面跑通工作流</div>
       <div class="photo-sub">带着电脑来现场，直接把想法变成能跑通的 Agent 方案。</div>
     </div>
 
     <div class="photo-card" onclick="openLb('智能体先锋队 · 线下闭门会合影', 'assets/community/offline_closed_1.jpg')">
-      <img src="assets/community/offline_closed_1.jpg" alt="智能体先锋队线下闭门会合影" />
+      <img loading="lazy" decoding="async" src="assets/community/offline_closed_1.jpg" alt="智能体先锋队线下闭门会合影" />
       <div class="photo-cap">线下闭门会 · 城市专场大合影</div>
       <div class="photo-sub">跨行业 AI 探索者线下集结，真诚分享各自的一手实践。</div>
     </div>
 
     <div class="photo-card" onclick="openLb('线下闭门会深度讨论现场', 'assets/community/offline_seminar.jpg')">
-      <img src="assets/community/offline_seminar.jpg" alt="线下闭门会讨论现场" />
+      <img loading="lazy" decoding="async" src="assets/community/offline_seminar.jpg" alt="线下闭门会讨论现场" />
       <div class="photo-cap">闭门会深度讨论 · 边听边练</div>
       <div class="photo-sub">U 型圆桌沉浸式交流，现场提问、实时拆解真实案例。</div>
     </div>
 
     <div class="photo-card" onclick="openLb('智能体先锋队 · 线下闭门会（8 号仓专场）', 'assets/community/offline_closed_8cang.jpg')">
-      <img src="assets/community/offline_closed_8cang.jpg" alt="智能体先锋队8号仓线下闭门会" />
+      <img loading="lazy" decoding="async" src="assets/community/offline_closed_8cang.jpg" alt="智能体先锋队8号仓线下闭门会" />
       <div class="photo-cap">线下闭门会 · 8 号仓专场</div>
       <div class="photo-sub">每一场线下聚会，都是一次认知刷新与资源链接。</div>
     </div>
@@ -372,13 +375,13 @@
 
   <div class="photo-grid-2">
     <div class="photo-card" onclick="openLb('线下交流后聚餐 · 轻松深聊', 'assets/community/offline_dinner_1.jpg')">
-      <img src="assets/community/offline_dinner_1.jpg" alt="线下聚餐大合影" style="aspect-ratio:16/10;" />
+      <img loading="lazy" decoding="async" src="assets/community/offline_dinner_1.jpg" alt="线下聚餐大合影" style="aspect-ratio:16/10;" />
       <div class="photo-cap">会后聚餐深聊 · 结识同频战友</div>
       <div class="photo-sub">分享结束后一起吃饭接着聊，很多合作都在饭桌上诞生。</div>
     </div>
 
     <div class="photo-card" onclick="openLb('城市晚宴深度链接', 'assets/community/offline_dinner_2.jpg')">
-      <img src="assets/community/offline_dinner_2.jpg" alt="城市晚宴合影" style="aspect-ratio:16/10;" />
+      <img loading="lazy" decoding="async" src="assets/community/offline_dinner_2.jpg" alt="城市晚宴合影" style="aspect-ratio:16/10;" />
       <div class="photo-cap">晚宴深度链接 · 长期同行</div>
       <div class="photo-sub">不止学工具，更是在 AI 浪潮里找到一群能长期并肩的伙伴。</div>
     </div>
@@ -397,7 +400,7 @@
   <div class="lb" id="lb" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="lb-box">
       <div class="lb-head"><strong id="lbTitle"></strong><button class="lb-close" onclick="document.getElementById('lb').classList.remove('open')">关闭</button></div>
-      <img id="lbImg" src="" alt="" />
+      <img loading="lazy" decoding="async" id="lbImg" src="" alt="" />
     </div>
   </div>
 

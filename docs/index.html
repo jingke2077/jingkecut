@@ -211,12 +211,15 @@
   .qr-box .cap { font-size: 13px; font-weight: 900; margin-top: 8px; color: #171923; }
   .qr-box .sub { font-size: 11.5px; color: #575E72; margin-top: 2px; }
 </style>
+<link rel="prefetch" href="juku.html" />
+<link rel="prefetch" href="community.html" />
+<link rel="prefetch" href="contact.html" />
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="index.html">
-      <img src="assets/avatar.png" alt="jingke2077" />
+      <img decoding="async" src="assets/avatar.png" alt="jingke2077" />
       <span>jingke2077</span>
       <span class="brand-tag">AI 剪辑 & 独立开发</span>
     </a>
@@ -456,7 +459,7 @@
   <div class="author-card">
     <div>
       <div class="author-head">
-        <img class="author-ava" src="assets/avatar.png" alt="荆轲2077" />
+        <img decoding="async" class="author-ava" src="assets/avatar.png" alt="荆轲2077" />
         <div>
           <div style="font-size:28px;font-weight:900;">荆轲2077 <span style="font-size:16px;font-weight:700;color:#9CA3BC;">（微信：荆轲与喵）</span></div>
           <div style="font-size:14.5px;color:#9CA3BC;margin-top:4px;">独立开发者 · 「句趣 JUKU」英语学习系统作者 · AI 全自动视频剪辑探索者</div>
@@ -476,7 +479,7 @@
       </div>
     </div>
     <div class="qr-box">
-      <img src="assets/wechat_qr.jpg" alt="微信二维码：荆轲与喵" />
+      <img loading="lazy" decoding="async" src="assets/wechat_qr.jpg" alt="微信二维码：荆轲与喵" />
       <div class="cap">扫码添加 · 荆轲与喵</div>
       <div class="sub">课程 · 专属会员 · 代剪辑 · 开源交流</div>
     </div>
@@ -485,7 +488,7 @@
   <div class="lb" id="lb" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="lb-box">
       <div class="lb-head"><strong id="lbTitle"></strong><button class="lb-close" onclick="document.getElementById('lb').classList.remove('open')">关闭</button></div>
-      <img id="lbImg" src="" alt="" />
+      <img loading="lazy" decoding="async" id="lbImg" src="" alt="" />
     </div>
   </div>
   <footer style="margin-top:44px;padding-top:22px;border-top:1px solid rgba(30,27,75,0.10);text-align:center;font-size:12.5px;color:#64748B;line-height:1.8;">

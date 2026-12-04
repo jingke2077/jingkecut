@@ -185,12 +185,15 @@
   .lb-box img { width: 100%; border-radius: 12px; display: block; border: 1px solid #E2E6F2; }
   .lb-close { border: none; background: #F1F5F9; padding: 6px 14px; border-radius: 999px; font-weight: 800; cursor: pointer; font-family: inherit; }
 </style>
+<link rel="prefetch" href="index.html" />
+<link rel="prefetch" href="community.html" />
+<link rel="prefetch" href="contact.html" />
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="index.html">
-      <img src="assets/avatar.png" alt="jingke2077" />
+      <img decoding="async" src="assets/avatar.png" alt="jingke2077" />
       <span>jingke2077</span>
       <span class="brand-tag">AI 剪辑 & 独立开发</span>
     </a>
@@ -229,7 +232,7 @@
         <div class="dots"><i style="background:#F87171;"></i><i style="background:#FBBF24;"></i><i style="background:#34D399;"></i></div>
         <span>english.jingkestudy.cn · 点击放大</span>
       </div>
-      <img src="assets/juku_dashboard.jpg" alt="句趣 JUKU 学习中心" />
+      <img loading="lazy" decoding="async" src="assets/juku_dashboard.jpg" alt="句趣 JUKU 学习中心" />
     </div>
   </section>
 
@@ -266,22 +269,22 @@
   <div class="feat-grid">
     <div class="feat-card" onclick="openLb('01 · 学习中心与成长日历', 'assets/juku_dashboard.jpg')">
       <div class="feat-head"><h3>01 · 学习中心与成长日历</h3><span class="feat-badge">一站式入口</span></div>
-      <img class="feat-img" src="assets/juku_dashboard.jpg" alt="学习中心" />
+      <img loading="lazy" decoding="async" class="feat-img" src="assets/juku_dashboard.jpg" alt="学习中心" />
       <div class="feat-desc">聚合「练句子 / 练单词 / 学整篇」三大核心入口，搭配连续打卡日历、原句词库复习提醒与经验成长等级，让坚持有正反馈。</div>
     </div>
     <div class="feat-card" onclick="openLb('02 · 核心六步精听学习房', 'assets/juku_sixstep.jpg')">
       <div class="feat-head"><h3>02 · 核心六步精听学习房</h3><span class="feat-badge">核心亮点</span></div>
-      <img class="feat-img" src="assets/juku_sixstep.jpg" alt="六步学习房" />
+      <img loading="lazy" decoding="async" class="feat-img" src="assets/juku_sixstep.jpg" alt="六步学习房" />
       <div class="feat-desc">专注模式 + 快捷键控音（回车播放、左右键 ±5 秒）+ 同课笔记抽屉，时事热搜与剧集精听沉浸无干扰。</div>
     </div>
     <div class="feat-card" onclick="openLb('03 · 句子课程 4 大实战练法', 'assets/juku_sentence.jpg')">
       <div class="feat-head"><h3>03 · 句子课程 4 大实战练法</h3><span class="feat-badge">开口训练</span></div>
-      <img class="feat-img" src="assets/juku_sentence.jpg" alt="句子课程" />
+      <img loading="lazy" decoding="async" class="feat-img" src="assets/juku_sentence.jpg" alt="句子课程" />
       <div class="feat-desc">同一套《零基础日常口语表达 900 句》支持口语跟读、中译英回想、盲打敲句、纯听写 4 种练法自由切换，彻底练透高频句型。</div>
     </div>
     <div class="feat-card" onclick="openLb('04 · 视频精听与音标双语字幕', 'assets/juku_video.jpg')">
       <div class="feat-head"><h3>04 · 视频精听与音标双语字幕</h3><span class="feat-badge">原声沉浸</span></div>
-      <img class="feat-img" src="assets/juku_video.jpg" alt="视频精听" />
+      <img loading="lazy" decoding="async" class="feat-img" src="assets/juku_video.jpg" alt="视频精听" />
       <div class="feat-desc">精选 TED 与真实演讲视频，逐句配备 IPA 音标 + 中英双语字幕自由切换，支持随身听模式与倍速精磨。</div>
     </div>
   </div>
@@ -298,7 +301,7 @@
   <div class="author-card">
     <div>
       <div class="author-head">
-        <img class="author-ava" src="assets/avatar.png" alt="荆轲2077" />
+        <img decoding="async" class="author-ava" src="assets/avatar.png" alt="荆轲2077" />
         <div>
           <div style="font-size:28px;font-weight:900;">荆轲2077 <span style="font-size:16px;font-weight:700;color:#9CA3BC;">（微信：荆轲与喵）</span></div>
           <div style="font-size:14.5px;color:#9CA3BC;margin-top:4px;">独立开发者 · 「句趣 JUKU」英语学习系统作者 · AI 全自动视频剪辑探索者</div>
@@ -318,7 +321,7 @@
       </div>
     </div>
     <div class="qr-box">
-      <img src="assets/wechat_qr.jpg" alt="微信二维码：荆轲与喵" />
+      <img loading="lazy" decoding="async" src="assets/wechat_qr.jpg" alt="微信二维码：荆轲与喵" />
       <div class="cap">扫码添加 · 荆轲与喵</div>
       <div class="sub">句趣体验 · 课程 · 专属会员 · 代剪辑</div>
     </div>
@@ -327,7 +330,7 @@
   <div class="lb" id="lb" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="lb-box">
       <div class="lb-head"><strong id="lbTitle"></strong><button class="lb-close" onclick="document.getElementById('lb').classList.remove('open')">关闭</button></div>
-      <img id="lbImg" src="" alt="" />
+      <img loading="lazy" decoding="async" id="lbImg" src="" alt="" />
     </div>
   </div>
   <footer style="margin-top:44px;padding-top:22px;border-top:1px solid rgba(30,27,75,0.10);text-align:center;font-size:12.5px;color:#64748B;line-height:1.8;">
