@@ -46,16 +46,7 @@ import {
 import type { PipMode, ShotPlan, VideoPlan } from './schema';
 
 const FontLoader: React.FC = () => (
-  <style>{`
-    @font-face {
-      font-family: 'JingkeNoto';
-      src: url('${staticFile('fonts/NotoSansSC.ttf')}') format('truetype');
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: block;
-    }
-    * { box-sizing: border-box; }
-  `}</style>
+  <style>{`* { box-sizing: border-box; }`}</style>
 );
 
 const COMPONENT_MAP: Record<string, React.FC<any>> = {

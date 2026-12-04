@@ -136,10 +136,13 @@ export const MyScene = () => (
 AI **不需要写一行 React 或 CSS**，只需要根据你的字幕填写 `src/storyboard.json`，就能稳定渲染出 **80~90 分的高审美成片**：
 
 ```bash
-# 1. 校验 AI 生成的 JSON（自动检查组件名、时间连续性、帧数越界与防外链）
+# 1. （推荐）把剪映导出的 .srt 字幕一键导入 storyboard.json，省去 AI 手抄时间戳
+python scripts/import_srt.py 你的字幕.srt
+
+# 2. 让 DeepSeek / Cursor 只负责规划 shots 镜头，然后运行校验防出错
 python scripts/validate_plan.py src/storyboard.json
 
-# 2. 一键渲染 BT.709 成片（输出至 out/json_video.mp4）
+# 3. 一键渲染 BT.709 成片（输出至 out/json_video.mp4）
 npm run render:json
 ```
 
@@ -151,6 +154,15 @@ npm run render:json
 直接生成完整的 src/storyboard.json（确保相邻镜头时间连续、*Frame 字段小于本镜总帧数、不出现任何真实网址），
 然后运行 python scripts/validate_plan.py src/storyboard.json 校验通过后执行 npm run render:json 渲染成片。
 ```
+
+---
+
+## 🧑‍🎓 小白 5 分钟零基础上手 & 常见问题 FAQ
+
+1. **前置准备**：安装免费的 [Node.js (LTS ≥ 18)](https://nodejs.org/) 和 [Python 3](https://www.python.org/)（Mac / Windows 均可，**不需要独立显卡**，普通笔记本纯 CPU 即可渲染）。
+2. **如何准备口播与字幕**：手机竖拍或横拍一段口播放入 `public/media/person.mp4`，用剪映「识别字幕 → 导出 `.srt`」，运行 `python scripts/import_srt.py 字幕.srt` 即可自动灌入时间轴。
+3. **支持哪些 AI 工具？**：实测完美支持 **DeepSeek Harness / Cursor / Claude Code / Trae / Windsurf / 豆包**——因为只需编辑 `src/storyboard.json`，不考验大模型手写 CSS 的能力。
+4. **可以商用吗？**：本仓库代码采用 **MIT 协议**、内置 16 个 SFX 音效均为 **CC0 可商用**，放心用于个人自媒体与商业视频制作。
 
 ---
 

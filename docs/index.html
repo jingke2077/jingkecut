@@ -270,6 +270,17 @@
     </div>
   </div>
 
+  <div class="bar-box" style="flex-direction:column;align-items:stretch;gap:14px;padding:22px 24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <strong style="font-size:17px;">🎬 真实成片效果实拍（DeepSeek + Remotion 代码零手拉直出）</strong>
+        <div style="font-size:13px;color:#575E72;margin-top:3px;">告别普通 AI 裸写的“廉价 PPT 感”：从杂志感开场分屏、IDE 激光渲染、电影打板翻页到线稿蓝图，全套组件实拍验证。</div>
+      </div>
+      <span class="chip">实拍 3:4 竖版 · 0 闪帧 · BT.709</span>
+    </div>
+    <img src="assets/demo_showcase.jpg" loading="lazy" decoding="async" alt="JingkeCut 真实成片四镜展示" style="width:100%;border-radius:14px;border:1px solid #E2E6F2;display:block;" />
+  </div>
+
   <div class="bar-box">
     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;" id="palBar">
       <span style="font-size:13px; font-weight:900; color:#575E72; margin-right:4px;">🎨 8 套可热插拔主色组：</span>
@@ -491,6 +502,27 @@
       <img loading="lazy" decoding="async" id="lbImg" src="" alt="" />
     </div>
   </div>
+  <div class="sec-title" id="guide">五、小白 5 分钟上手指南 & 常见问题 FAQ</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:10px;">
+    <div class="panel">
+      <strong style="font-size:16px;">🚀 零基础 4 步跑出你的第一条 AI 视频</strong>
+      <ol style="margin:12px 0 0 18px;font-size:13.5px;line-height:1.9;color:#334155;font-weight:700;">
+        <li>安装免费环境：下载安装 <strong>Node.js (≥18)</strong> 与 <strong>Python 3</strong>（Mac/Win 通用，无需独立显卡）。</li>
+        <li>下载本仓库后运行 <code>npm install</code>，把你的口播视频放到 <code>public/media/person.mp4</code>。</li>
+        <li>用剪映免费导出 <code>.srt</code> 字幕，执行 <code>python scripts/import_srt.py 字幕.srt</code> 一键导入。</li>
+        <li>把 README 里的提示词发给 <strong>DeepSeek / Cursor / Trae</strong> 生成 <code>storyboard.json</code>，运行 <code>npm run render:json</code> 直接出片！</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <strong style="font-size:16px;">❓ 新手高频问题 FAQ</strong>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.65;color:#334155;">
+        <div><strong>Q：不懂编程、不会 React 能用吗？</strong><br/>能！v1.2 起已开源 JSON 驱动引擎，AI 和你都<strong>不用写一行 CSS/代码</strong>，只需填分镜 JSON。</div>
+        <div><strong>Q：支持哪些 AI？电脑需要独显吗？</strong><br/>支持 DeepSeek Harness、Cursor、Claude Code、Trae 等任意 AI 工具；纯 CPU 即可渲染，普通轻薄本也能跑。</div>
+        <div><strong>Q：开源版和 Pro 专属会员的区别？</strong><br/>开源版（MIT + CC0 音效，可商用）自带 30 组件 + 8 风格 + JSON 引擎，可稳定出 80~90 分视频；Pro 会员提供私有导演分镜规则、审美宪法、75 首 BGM 与录屏/质检/封面全自动脚本，直接拉满 100 分。</div>
+      </div>
+    </div>
+  </div>
+
   <footer style="margin-top:44px;padding-top:22px;border-top:1px solid rgba(30,27,75,0.10);text-align:center;font-size:12.5px;color:#64748B;line-height:1.8;">
     <div>© 2026 jingke2077 · JingkeCut 开源组件库 & 句趣 JUKU</div>
     <div><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:#64748B;text-decoration:none;">粤ICP备2026169774号-1</a></div>
