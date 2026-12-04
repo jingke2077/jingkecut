@@ -84,7 +84,7 @@ export const ViralSplitOpener: React.FC<{
                 style={{
                   padding: '3px 12px',
                   borderRadius: 999,
-                  background: theme.brand,
+                  background: theme.accent,
                   color: '#FFFFFF',
                   fontSize: 14,
                   fontWeight: 900,
@@ -126,8 +126,8 @@ export const ViralSplitOpener: React.FC<{
                     padding: '10px 20px',
                     borderRadius: 999,
                     background: i === 1 ? theme.accent : i === 0 ? '#121420' : '#FFFFFF',
-                    color: i === 2 ? theme.brand : '#FFFFFF',
-                    border: i === 2 ? `2px solid ${theme.brand}` : 'none',
+                    color: i === 2 ? theme.accent : '#FFFFFF',
+                    border: i === 2 ? `2px solid ${theme.accent}` : 'none',
                     fontSize: 20,
                     fontWeight: 900,
                     opacity: p,
@@ -201,7 +201,7 @@ export const NotificationCascadeStack: React.FC<{
             style={{
               ...getCardSurfaceStyle(theme),
               padding: '18px 24px',
-              borderColor: it.accent ? theme.brand : undefined,
+              borderColor: it.accent ? theme.accent : undefined,
               opacity: p,
               transform: p < 1 ? `translate3d(0,${Math.round((1 - p) * 22)}px,0)` : 'none',
             }}
@@ -277,7 +277,7 @@ export const LiveCodeToVideoSplit: React.FC<{
           background: '#0F111A',
           borderRadius: 22,
           overflow: 'hidden',
-          border: `2px solid ${theme.brand}`,
+          border: `2px solid ${theme.accent}`,
           boxShadow: '0 20px 44px rgba(15,17,26,0.24)',
         }}
       >
@@ -350,11 +350,11 @@ export const LiveCodeToVideoSplit: React.FC<{
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 14 }}>
-            <span style={{ fontSize: 18, fontWeight: 900, color: theme.brand }}>✨ RENDERED · BT.709 实时成片</span>
+            <span style={{ fontSize: 18, fontWeight: 900, color: theme.accent }}>✨ RENDERED · BT.709 实时成片</span>
             <span style={{ fontSize: 16, fontWeight: 900, color: '#10B981' }}>{Math.round(scanP)}%</span>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-            <div style={{ height: 145, borderRadius: 14, background: theme.brand, color: '#FFFFFF', padding: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28, fontWeight: 900 }}>
+            <div style={{ height: 145, borderRadius: 14, background: theme.accent, color: '#FFFFFF', padding: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28, fontWeight: 900 }}>
               {outputCards[0]}
             </div>
             <div style={{ height: 145, borderRadius: 14, background: '#121420', color: '#FFFFFF', padding: 18, borderBottom: `6px solid ${theme.accent}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28, fontWeight: 900 }}>
@@ -536,10 +536,10 @@ export const DirectorClapperboardFlip: React.FC<{
             <div style={{ marginBottom: 24 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 24, fontWeight: 900, color: theme.ink, marginBottom: 8 }}>
                 <span>{highLabel}</span>
-                <span style={{ color: theme.brand }}>{Math.round(bar1)} 分</span>
+                <span style={{ color: theme.accent }}>{Math.round(bar1)} 分</span>
               </div>
               <div style={{ height: 22, borderRadius: 999, background: '#EEF2FF', overflow: 'hidden' }}>
-                <div style={{ width: `${bar1}%`, height: '100%', borderRadius: 999, background: theme.brand }} />
+                <div style={{ width: `${bar1}%`, height: '100%', borderRadius: 999, background: theme.accent }} />
               </div>
             </div>
             <div>

@@ -4,7 +4,7 @@
 
 **零抖动、可热换肤的 Remotion AI 口播动效组件库与主题引擎**
 
-4 套视觉风格骨架 × 8 套热插拔主色组 × 4 种标准画幅 × **17 个**即插即用整镜组件（`v1.1` 新增 5 套竖屏爆款组件）
+4 套视觉风格骨架 × 8 套热插拔主色组 × 4 种标准画幅 × **17 个**零抖动组件 × **JSON 驱动一键渲染引擎（`v1.2` 新增）**
 
 [![Live Demo](https://img.shields.io/badge/🌐_在线预览与调参台-jingkestudy.cn-4F46E5?style=for-the-badge)](https://jingkestudy.cn)
 [![JUKU English](https://img.shields.io/badge/📘_作者自研-句趣英语系统-F97316?style=for-the-badge)](https://english.jingkestudy.cn)
@@ -112,15 +112,26 @@ export const MyScene = () => (
 );
 ```
 
-### 方式二：配合 AI 编程助手（Cursor / Claude Code / Codex / Antigravity）自动拼片
+### 方式二：JSON 驱动一键出片（强烈推荐 · 专为 DeepSeek / Cursor / 豆包等 AI 优化！）
 
-克隆本仓库后，把你的口播文案或字幕（`.srt`）放进项目，直接把下面这段提示词发给 AI：
+`v1.2` 内置了 **`src/engine/JsonStoryboardRenderer.tsx`** 与防呆校验器 **`scripts/validate_plan.py`**。
+AI **不需要写一行 React 或 CSS**，只需要根据你的字幕填写 `src/storyboard.json`，就能稳定渲染出 **80~90 分的高审美成片**：
+
+```bash
+# 1. 校验 AI 生成的 JSON（自动检查组件名、时间连续性、帧数越界与防外链）
+python scripts/validate_plan.py src/storyboard.json
+
+# 2. 一键渲染 BT.709 成片（输出至 out/json_video.mp4）
+npm run render:json
+```
+
+给 DeepSeek Harness / Cursor / Claude Code 的极简提示词模板：
 
 ```text
-请先阅读 src/lib/themes.ts 和 src/components/index.ts。
-使用 composeTheme('25d-product', 'indigo-coral', '4:3') 作为全局主题，
-严格复用 src/components/ 中现有的零抖动组件，根据我提供的口播文稿在 src/index.tsx 中编排一个新 Composition，
-并执行 npm run render:demo 对应的 BT.709 参数渲染出片。
+请先阅读 src/engine/schema.ts 和 src/storyboard.json 样例。
+不要修改任何 .tsx 代码或手写 CSS！请严格根据我提供的口播字幕，选择最合适的风格/色组与 17 个组件，
+直接生成完整的 src/storyboard.json（确保相邻镜头时间连续、*Frame 字段小于本镜总帧数、不出现任何真实网址），
+然后运行 python scripts/validate_plan.py src/storyboard.json 校验通过后执行 npm run render:json 渲染成片。
 ```
 
 ---
@@ -130,8 +141,9 @@ export const MyScene = () => (
 本项目由作者自己在真实自媒体频道中高频实战驱动，**会持续长期迭代公开组件**：
 
 - [x] **v1.0**：12 个零抖动核心整镜组件 + 4×8×4 正交主题引擎 + 8 个 CC0 音效 + 在线交互预览站（[jingkestudy.cn](https://jingkestudy.cn)）
-- [x] **v1.1（当前版本）**：新增 5 套实战沉淀的竖屏高质感组件（`ViralSplitOpener`、`NotificationCascadeStack`、`LiveCodeToVideoSplit`、`UglyPPTCrashMockup`、`DirectorClapperboardFlip`），组件总数扩充至 **17 个**
-- [ ] **v1.2**：新增原创 AI 垫底纯音乐（口播防抢词标准）试听包 + 公开组件扩充至 **22+ 个**
+- [x] **v1.1**：新增 5 套实战沉淀的竖屏高质感组件（`ViralSplitOpener`、`NotificationCascadeStack`、`LiveCodeToVideoSplit`、`UglyPPTCrashMockup`、`DirectorClapperboardFlip`），组件总数扩充至 **17 个**
+- [x] **v1.2（当前版本）**：开源 **JSON 驱动全自动渲染引擎**（`JsonStoryboardRenderer` + `validate_plan.py`），零手写 CSS，让 DeepSeek / 豆包 / Cursor 填表即可稳定出片
+- [ ] **v1.3**：新增原创 AI 垫底纯音乐（口播防抢词标准）试听包 + 公开组件扩充至 **22+ 个**
 - [ ] **v1.3**：提供 `npx create-jingkecut` 一键脚手架与完整示例字幕对轨 Demo
 
 欢迎点右上角 ⭐ **Star** 或 **Watch**，第一时间收到新组件更新通知！

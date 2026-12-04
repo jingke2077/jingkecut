@@ -1,7 +1,7 @@
 {
   "name": "jingkecut",
-  "version": "1.1.0",
-  "description": "Zero-jitter Remotion motion-design component kit with 4 visual styles, 8 hot-swappable color palettes, and 4 aspect ratios.",
+  "version": "1.2.0",
+  "description": "Zero-jitter Remotion motion-design component kit & JSON-driven video renderer (4 styles × 8 palettes × 4 aspect ratios).",
   "homepage": "https://jingkestudy.cn",
   "repository": {
     "type": "git",
@@ -11,7 +11,8 @@
   "license": "MIT",
   "scripts": {
     "studio": "remotion studio src/index.tsx",
-    "render:demo": "remotion render src/index.tsx DEMO-SHOWCASE out/demo.mp4 --image-format=png --pixel-format=yuv420p --crf=15 --color-space=bt709"
+    "render:demo": "remotion render src/index.tsx DEMO-SHOWCASE out/demo.mp4 --image-format=png --pixel-format=yuv420p --crf=15 --color-space=bt709",
+    "render:json": "remotion render src/index.tsx JSON-VIDEO out/json_video.mp4 --image-format=png --pixel-format=yuv420p --crf=15 --color-space=bt709"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",

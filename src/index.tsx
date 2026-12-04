@@ -1,7 +1,10 @@
 import React from 'react';
 import { AbsoluteFill, Composition, Sequence, interpolate, registerRoot, useCurrentFrame } from 'remotion';
 import { FONT } from './lib/primitives';
-import { composeTheme } from './lib/themes';
+import { ASPECT_PRESETS, composeTheme } from './lib/themes';
+import { JsonStoryboardRenderer } from './engine/JsonStoryboardRenderer';
+import type { VideoPlan } from './engine/schema';
+import planJson from './storyboard.json';
 import {
   BentoFocusGrid,
   ChatAIFlowCard,
@@ -181,8 +184,27 @@ const DemoShowcase: React.FC = () => (
   </>
 );
 
+const jsonPlan = planJson as unknown as VideoPlan;
+const jsonFps = jsonPlan.meta.fps ?? 30;
+const jsonAspect = ASPECT_PRESETS[jsonPlan.meta.aspect] ?? ASPECT_PRESETS['3:4'];
+const jsonMaxSec = Math.max(
+  ...jsonPlan.shots.map((s) => s.endSec),
+  ...(jsonPlan.subtitles.length ? jsonPlan.subtitles.map((c) => c.endSec) : [5])
+);
+
 const Root: React.FC = () => (
-  <Composition id="DEMO-SHOWCASE" component={DemoShowcase} durationInFrames={630} fps={30} width={1440} height={1080} />
+  <>
+    <Composition id="DEMO-SHOWCASE" component={DemoShowcase} durationInFrames={630} fps={30} width={1440} height={1080} />
+    <Composition
+      id="JSON-VIDEO"
+      component={JsonStoryboardRenderer}
+      defaultProps={{ plan: jsonPlan }}
+      durationInFrames={Math.max(60, Math.ceil(jsonMaxSec * jsonFps))}
+      fps={jsonFps}
+      width={jsonAspect.width}
+      height={jsonAspect.height}
+    />
+  </>
 );
 
 registerRoot(Root);

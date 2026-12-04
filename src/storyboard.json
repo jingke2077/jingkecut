@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "title": "JingkeCut JSON 引擎演示（翡翠青+金 · 3:4）",
+    "style": "25d-product",
+    "palette": "emerald-amber",
+    "aspect": "3:4",
+    "fps": 30
+  },
+  "subtitles": [
+    { "startSec": 0.0, "endSec": 4.0, "text": "不用手写一行 CSS，改一份 JSON 就能渲染高审美视频" },
+    { "startSec": 4.0, "endSec": 8.0, "text": "支持 4 套视觉风格、8 套热插拔配色与横竖屏全画幅" },
+    { "startSec": 8.0, "endSec": 12.0, "text": "直接交给 DeepSeek / Cursor 填分镜表，稳定直出成片" }
+  ],
+  "shots": [
+    {
+      "id": "P01",
+      "startSec": 0.0,
+      "endSec": 4.0,
+      "pipMode": "hidden",
+      "eyebrow": "⚡ JSON → VIDEO ENGINE",
+      "heading": "只填 JSON 分镜，",
+      "highlight": "零手写 CSS 出片",
+      "component": "LiveCodeToVideoSplit",
+      "props": {
+        "fileName": "storyboard.json",
+        "agentBadge": "DeepSeek / Cursor Ready",
+        "codeLines": [
+          "\"style\": \"25d-product\",",
+          "\"palette\": \"emerald-amber\",",
+          "\"aspect\": \"3:4\",",
+          "\"component\": \"LiveCodeToVideoSplit\"",
+          "// 改 JSON 即出高审美视频！"
+        ],
+        "scanStartFrame": 45,
+        "scanEndFrame": 95,
+        "outputCards": ["17 套零抖动组件", "BT.709 直出"]
+      }
+    },
+    {
+      "id": "P02",
+      "startSec": 4.0,
+      "endSec": 8.0,
+      "pipMode": "hidden",
+      "eyebrow": "🎨 8 套配色一键热插拔",
+      "heading": "告别 AI 直出",
+      "highlight": "廉价 PPT 感",
+      "component": "UglyPPTCrashMockup",
+      "props": {
+        "windowTitle": "📊 演示文稿1.pptx — 传统 AI 盲写",
+        "slideTitle": "单击此处添加标题",
+        "bullets": [
+          "• 排版拥挤无留白",
+          "• 动效生硬像幻灯片",
+          "• 没有节奏，3 秒就划走"
+        ],
+        "cautionText": "✕ 告别廉价 PPT 感 ✕",
+        "spotlightTitle": "换成 JSON 驱动组件引擎 →",
+        "slashFrame": 42,
+        "spotlightFrame": 76
+      }
+    },
+    {
+      "id": "P03",
+      "startSec": 8.0,
+      "endSec": 12.0,
+      "pipMode": "hidden",
+      "eyebrow": "🎬 电影打板 3D 翻页",
+      "heading": "让任何 AI 模型",
+      "highlight": "稳定输出高质感",
+      "component": "DirectorClapperboardFlip",
+      "props": {
+        "highLabel": "JSON 引擎 + 组件约束",
+        "highScore": 92,
+        "lowLabel": "裸写代码盲盒直出",
+        "lowScore": 45,
+        "warningText": "只需填写 storyboard.json，自动校验防出错！",
+        "backBadge": "🎬 JINGKECUT v1.2",
+        "backTitle": "填完 JSON 一键渲染成片",
+        "backSub": "支持挂载自己的口播视频与配音，自动生成画中画与字幕。",
+        "flipFrame": 56
+      }
+    }
+  ]
+}
