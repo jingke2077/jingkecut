@@ -48,7 +48,15 @@ export type SfxName =
   | 'impact'
   | 'confirm'
   | 'sparkle'
-  | 'tick';
+  | 'tick'
+  | 'typewriter'
+  | 'clapper'
+  | 'stamp'
+  | 'notify'
+  | 'pixel_up'
+  | 'riser'
+  | 'glitch'
+  | 'chime';
 
 export interface ShotPlan {
   id: string;

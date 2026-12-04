@@ -84,7 +84,9 @@
 29. **`CodeDiffViewer`（v1.3 极客）** — 红绿代码 Diff 对比窗
 30. **`PixelRpgDialog`（v1.3 像素）** — 像素复古游戏对话框 + 经验值升级条
 
-内置 8 个可商用 CC0 高频交互卡点音效（`docs/sfx/`）：`whoosh`、`whoosh2`、`pop`、`spring`、`impact`、`tick`、`confirm`、`sparkle`。
+内置 **16 个可商用 CC0 高频卡点音效**（`docs/sfx/`）：`whoosh`、`whoosh2`、`pop`、`spring`、`impact`、`tick`、`confirm`、`sparkle`、`typewriter`、`clapper`、`stamp`、`notify`、`pixel_up`、`riser`、`glitch`、`chime`。
+
+内置 **4 首低通防抢词口播 BGM 循环版**（`docs/bgm/`）：`bgm_tech.mp3`（轻科技律动）、`bgm_curious.mp3`（轻快探索）、`bgm_reflect.mp3`（温润思辨）、`bgm_keynote.mp3`（大气发布）。
 
 </details>
 
@@ -159,8 +161,9 @@ npm run render:json
 - [x] **v1.0**：12 个零抖动核心整镜组件 + 4×8×4 正交主题引擎 + 8 个 CC0 音效 + 在线交互预览站（[jingkestudy.cn](https://jingkestudy.cn)）
 - [x] **v1.1**：新增 5 套实战沉淀的竖屏高质感组件（`ViralSplitOpener`、`NotificationCascadeStack`、`LiveCodeToVideoSplit`、`UglyPPTCrashMockup`、`DirectorClapperboardFlip`），组件总数扩充至 **17 个**
 - [x] **v1.2**：开源 **JSON 驱动全自动渲染引擎**（`JsonStoryboardRenderer` + `validate_plan.py`），零手写 CSS，让 DeepSeek / 豆包 / Cursor 填表即可稳定出片
-- [x] **v1.3（当前版本）**：扩充至 **30 个开源组件 × 8 套视觉风格**（新增折线图/柱状图/KPI/环形图、Mac 显示器与 iPhone 真机壳、四象限/时间轴/打分/投票/Diff/像素复古风）
-- [ ] **v1.4**：新增原创 AI 垫底纯音乐（口播防抢词标准）试听包 + `npx create-jingkecut` 脚手架
+- [x] **v1.3**：扩充至 **30 个开源组件 × 8 套视觉风格**（新增折线图/柱状图/KPI/环形图、Mac 显示器与 iPhone 真机壳、四象限/时间轴/打分/投票/Diff/像素复古风）
+- [x] **v1.4（当前版本）**：音频库翻倍升级至 **16 个全场景 CC0 卡点音效 + 4 首防抢词口播 BGM**，官网支持在线一键试听与 JSON 引擎直接调用
+- [ ] **v1.5**：`npx create-jingkecut` 一键脚手架 + 更多 Flow Music 原创音乐扩充
 - [ ] **v1.3**：提供 `npx create-jingkecut` 一键脚手架与完整示例字幕对轨 Demo
 
 欢迎点右上角 ⭐ **Star** 或 **Watch**，第一时间收到新组件更新通知！

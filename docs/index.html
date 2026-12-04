@@ -136,12 +136,20 @@
   .pg-curtain.on { clip-path: inset(0 0% 0 0); }
   .pg-code { padding: 8px 10px; border-radius: 8px; background: #141726; color: #93C5FD; font-family: Consolas, monospace; font-size: 11px; word-break: break-all; }
 
-  /* 12-GIF Wall */
+  /* 30-GIF Wall with Category Tabs & Performance Optimization */
+  .cat-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .cat-btn {
+    padding: 8px 16px; border-radius: 999px; border: 1.5px solid rgba(30,27,75,0.12);
+    background: #FFFFFF; color: #475569; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; transition: all .15s;
+  }
+  .cat-btn:hover { border-color: var(--c1); color: var(--c1); }
+  .cat-btn.active { background: #121420; color: #FFFFFF; border-color: #121420; }
   .comp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .comp-card {
     background: #FFFFFF; border-radius: 16px; padding: 12px;
     border: 1.5px solid rgba(30,27,75,0.10); border-bottom: 5px solid #D5DAF0;
     box-shadow: 0 8px 20px rgba(30,27,75,0.05); cursor: pointer; transition: transform .15s, border-color .15s;
+    content-visibility: auto; contain-intrinsic-size: 280px 260px;
   }
   .comp-card:hover { transform: translateY(-3px); border-color: var(--c1); }
   .comp-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
@@ -231,8 +239,8 @@
     <div class="tier-card tier-free">
       <div>
         <div class="tier-badges"><span class="tbadge f1">所有人免费</span><span class="tbadge f2">MIT 开源组件库</span></div>
-        <h2>jingke2077 Kit 1.3</h2>
-        <div class="desc">开放全部 30 个零抖动 Remotion 组件 + 8 风格×8 色组×4 画幅主题引擎 + JSON 驱动渲染引擎，DeepSeek / Cursor 填表即可出 80~90 分高审美视频。</div>
+        <h2>jingke2077 Kit 1.4</h2>
+        <div class="desc">开放全部 30 个零抖动 Remotion 组件 + 8 风格×8 色组×4 画幅主题引擎 + 16 音效 & 4 首 BGM + JSON 驱动渲染引擎，DeepSeek / Cursor 填表即可出 80~90 分高审美视频。</div>
         <ul class="tier-list">
           <li>30 个高质感 Remotion 组件（含数据图表、Mac/手机真机壳、像素风）</li>
           <li>JSON 驱动全自动渲染引擎 + 防错校验脚本（零手写 CSS）</li>
@@ -381,35 +389,63 @@
     </div>
   </div>
 
-  <div class="sec-title" id="components">三、全部 30 个免费开源 Remotion 组件（点击任意卡片放大查看）</div>
+  <div class="sec-title" id="components">三、全部 30 个免费开源 Remotion 组件（按分类按需加载，点击放大）</div>
+  <div class="cat-bar" id="catBar">
+    <button class="cat-btn active" data-cat="featured">🔥 精选代表 (8)</button>
+    <button class="cat-btn" data-cat="vertical">🎬 竖屏与爆款开场 (5)</button>
+    <button class="cat-btn" data-cat="data">📊 数据与图表 (5)</button>
+    <button class="cat-btn" data-cat="tech">💻 真机与极客代码 (6)</button>
+    <button class="cat-btn" data-cat="logic">🧩 逻辑与互动排版 (14)</button>
+    <button class="cat-btn" data-cat="all">📦 查看全部 (30)</button>
+  </div>
   <div class="comp-grid" id="compWall"></div>
 
-  <div class="sec-title" id="audio">四、音效与音乐库体系（点击试听开源 CC0 音效）</div>
+  <div class="sec-title" id="audio">四、音效与音乐库体系（16 个 CC0 音效 + 4 首防抢词 BGM，点击直接试听）</div>
   <div class="audio-wrap">
     <div class="panel">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong style="font-size:16px;">🔊 开源内置 · 8 个高频交互卡点音效（CC0 可商用）</strong>
+        <strong style="font-size:16px;">🔊 开源内置 · 16 个全场景卡点音效（CC0 可商用）</strong>
         <span class="chip">点击直接试听</span>
       </div>
       <div class="sfx-grid">
         <button class="sfx-btn" onclick="playSfx('whoosh.wav')"><div class="t">💨 whoosh</div><div class="s">切页滑入</div></button>
         <button class="sfx-btn" onclick="playSfx('whoosh2.wav')"><div class="t">🌬️ whoosh2</div><div class="s">轻盈切镜</div></button>
-        <button class="sfx-btn" onclick="playSfx('pop.wav')"><div class="t">🫧 pop</div><div class="s">浮卡/桥接</div></button>
-        <button class="sfx-btn" onclick="playSfx('spring.wav')"><div class="t">🌀 spring</div><div class="s">双卡切换</div></button>
+        <button class="sfx-btn" onclick="playSfx('pop.wav')"><div class="t">🫧 pop</div><div class="s">浮卡/气泡</div></button>
+        <button class="sfx-btn" onclick="playSfx('spring.wav')"><div class="t">🌀 spring</div><div class="s">3D 翻页</div></button>
         <button class="sfx-btn" onclick="playSfx('impact.wav')"><div class="t">⚡ impact</div><div class="s">大字冲击</div></button>
         <button class="sfx-btn" onclick="playSfx('tick.wav')"><div class="t">⏱️ tick</div><div class="s">清单点亮</div></button>
         <button class="sfx-btn" onclick="playSfx('confirm.wav')"><div class="t">✅ confirm</div><div class="s">闭环完成</div></button>
         <button class="sfx-btn" onclick="playSfx('sparkle.wav')"><div class="t">✨ sparkle</div><div class="s">亮相收尾</div></button>
+        <button class="sfx-btn" onclick="playSfx('typewriter.wav')"><div class="t">⌨️ typewriter</div><div class="s">敲代码打字</div></button>
+        <button class="sfx-btn" onclick="playSfx('clapper.wav')"><div class="t">🎬 clapper</div><div class="s">电影打板</div></button>
+        <button class="sfx-btn" onclick="playSfx('stamp.wav')"><div class="t">📛 stamp</div><div class="s">红章砸印</div></button>
+        <button class="sfx-btn" onclick="playSfx('notify.wav')"><div class="t">🔔 notify</div><div class="s">消息推送</div></button>
+        <button class="sfx-btn" onclick="playSfx('pixel_up.wav')"><div class="t">👾 pixel_up</div><div class="s">像素升级</div></button>
+        <button class="sfx-btn" onclick="playSfx('riser.wav')"><div class="t">📈 riser</div><div class="s">悬念上扬</div></button>
+        <button class="sfx-btn" onclick="playSfx('glitch.wav')"><div class="t">⚡ glitch</div><div class="s">极客故障</div></button>
+        <button class="sfx-btn" onclick="playSfx('chime.wav')"><div class="t">🎐 chime</div><div class="s">温暖清铃</div></button>
+      </div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px dashed #E2E6F2;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="font-size:15px;">🎵 开源内置 · 4 首低通防抢词口播 BGM（30s 试听/循环版）</strong>
+          <button onclick="stopBgm()" style="border:none;background:#F1F5F9;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;">⏹ 停止播放</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+          <button class="sfx-btn" onclick="playBgm('bgm_tech.mp3', this)"><div class="t">▶ 轻科技律动</div><div class="s">2.5D / AI 科技风</div></button>
+          <button class="sfx-btn" onclick="playBgm('bgm_curious.mp3', this)"><div class="t">▶ 轻快探索</div><div class="s">轻卡通 / 像素风</div></button>
+          <button class="sfx-btn" onclick="playBgm('bgm_reflect.mp3', this)"><div class="t">▶ 温润思辨</div><div class="s">社论 / 纸感手账</div></button>
+          <button class="sfx-btn" onclick="playBgm('bgm_keynote.mp3', this)"><div class="t">▶ 大气发布</div><div class="s">苹果风 / 数据复盘</div></button>
+        </div>
       </div>
     </div>
     <div class="panel" style="background:#121420; color:#F8FAFC; border-bottom-color:var(--c2);">
       <div style="font-size:16px;font-weight:900;color:#FDBA74;">🎵 Pro 会员专属 · 完整配乐与混音库</div>
       <div style="font-size:13.5px;color:#9CA3BC;line-height:1.7;margin-top:10px;">
-        开源版为控制仓库体积与版权合规，仅打包上述 8 个轻量 CC0 音效。<br/>
+        开源版内置上述 16 个高频音效 + 4 首精选轻量 BGM，开箱即可剪出有节奏感的成片。<br/>
         <strong style="color:#FFFFFF;">jingke2077 Pro 专属会员</strong>额外附带：
       </div>
       <ul style="list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;font-weight:700;">
-        <li><span style="color:#F97316;">✓</span> 75 首按情绪分类的精选 BGM（科技 / 社论 / 轻松 / 史诗）</li>
+        <li><span style="color:#F97316;">✓</span> 75+ 首按情绪分类的完整长版 BGM（科技 / 社论 / 轻松 / 史诗）</li>
         <li><span style="color:#F97316;">✓</span> 200+ 进阶物理/界面音效与低通防抢词母带参数</li>
         <li><span style="color:#F97316;">✓</span> 帧级自动卡点 `SFX_EVENTS` 混音模板</li>
       </ul>
@@ -460,54 +496,66 @@
 
 <script>
 const COMPS = [
-  { id:'01', code:'PainStrikeCard', tag:'4种变体', isNew:true, name:'痛点划除反转卡', sub:'支持 strike / flip3d / stamp / slide-curtain 4种动效。' },
-  { id:'02', code:'StorageProgressCard', tag:'开源组件', name:'多轨扩容进度仪', sub:'数据增长、储存扩容、效率对比动态推进。' },
-  { id:'03', code:'StepDeckGrid', tag:'开源组件', name:'多步渐进亮起网格', sub:'顶部进度条联动，逐格点亮方法论步骤。' },
-  { id:'04', code:'NleTimelineCard', tag:'开源组件', name:'暗黑剪辑时间轴', sub:'多轨工作流 + 实时扫描游标，科技感拉满。' },
-  { id:'05', code:'FormulaSynthesisBar', tag:'开源组件', name:'汇总公式条', sub:'双要素/方法论一键收束成高记忆点公式。' },
-  { id:'06', code:'ActionChecklistCTA', tag:'开源组件', name:'三步打卡转化 CTA', sub:'高转化渐变主按钮 + 随口播逐条打勾清单。' },
-  { id:'07', code:'CompareVersusCards', tag:'开源组件', name:'左右 PK 对比卡', sub:'传统 vs 新方案高反差对决 + 中央 VS 徽章。' },
-  { id:'08', code:'FlowchartPipeline', tag:'开源组件', name:'多节点流程管道', sub:'3~4 节点水平流程，示范中国红主色切换。' },
-  { id:'09', code:'TerminalRunCard', tag:'开源组件', name:'极客终端逐行运行', sub:'命令与状态回显逐行打印，AI 科技深邃风。' },
-  { id:'10', code:'BentoFocusGrid', tag:'开源组件', name:'便当盒聚光网格', sub:'1 大 + 2 小非对称 Bento，轻卡通插画风。' },
-  { id:'11', code:'ParagraphHighlightCard', tag:'开源组件', name:'段落荧光笔划重点', sub:'书摘/干货金句动态荧光高亮，极简扁平风。' },
-  { id:'12', code:'ChatAIFlowCard', tag:'开源组件', name:'AI 对话气泡流', sub:'提问 → AI 回复依次弹出，适合 Prompt 实操。' },
-  { id:'13', code:'ViralSplitOpener', tag:'v1.1 新增', isNew:true, name:'杂志感开场 + 动态分屏', sub:'0秒大字冲击 + 上方演示窗与环绕气泡 + 下方完整人像。' },
-  { id:'14', code:'NotificationCascadeStack', tag:'v1.1 新增', isNew:true, name:'iOS 推送瀑布流 + 划重点', sub:'真实消息/评论瀑布流弹出 + 底部荧光笔动态提炼金句。' },
-  { id:'15', code:'LiveCodeToVideoSplit', tag:'v1.1 新增', isNew:true, name:'暗黑 IDE + 激光扫描成片', sub:'上方逐行敲代码，下方激光扫过线稿实时变 2.5D 成片。' },
-  { id:'16', code:'UglyPPTCrashMockup', tag:'v1.1 新增', isNew:true, name:'老式 PPT 窗口 + 警示带', sub:'反差拉满的旧方案吐槽窗 + 斜向红警示带 + 聚光灯悬念。' },
-  { id:'17', code:'DirectorClapperboardFlip', tag:'v1.1', name:'审美对比仪 + 电影打板翻页', sub:'双条数据对比平滑 180° 3D 翻转为电影打板导演卡。' },
-  { id:'18', code:'AnimatedLineChart', tag:'v1.3 数据', isNew:true, name:'动态 SVG 折线增长图', sub:'曲线随口播丝滑绘制 + 峰值拐点高亮标注。' },
-  { id:'19', code:'BarRaceCompare', tag:'v1.3 数据', isNew:true, name:'动态横向柱状对比图', sub:'多模型跑分、耗时与成本差距动态生长对比。' },
-  { id:'20', code:'KpiCounterRoll', tag:'v1.3 数据', isNew:true, name:'核心指标数字滚动大卡', sub:'大字号数字快速滚动落定 + 趋势涨跌徽章。' },
-  { id:'21', code:'DonutShareChart', tag:'v1.3 数据', isNew:true, name:'动态环形占比图', sub:'时间分配、预算拆解与流量占比一眼看懂。' },
-  { id:'22', code:'MacStudioFrame', tag:'v1.3 真机', isNew:true, name:'Mac 显示器真机外框', sub:'铝合金窄边屏幕 + 底座支架，嵌入录屏高级感拉满。' },
-  { id:'23', code:'PhoneMockupShowcase', tag:'v1.3 真机', isNew:true, name:'iPhone 灵动岛真机壳', sub:'竖屏 App/小程序/主页演示神器 + 右侧卖点条。' },
-  { id:'24', code:'MatrixQuadrant2x2', tag:'v1.3 逻辑', isNew:true, name:'2×2 四象限法则图', sub:'商业定位与工具象限对比，瞬间拉出咨询报告感。' },
-  { id:'25', code:'TimelineMilestone', tag:'v1.3 逻辑', isNew:true, name:'里程碑纵向时间轴', sub:'产品迭代史、AI 发展线与个人成长轨迹展示。' },
-  { id:'26', code:'QuoteSpotlightCard', tag:'v1.3 逻辑', isNew:true, name:'金句 / 书摘聚光卡', sub:'超大引号 + 高对比排版 + 署名出处。' },
-  { id:'27', code:'ScorecardRating', tag:'v1.3 评测', isNew:true, name:'多维度测评打分卡', sub:'百分制总分 + 细项进度条，软件/模型测评必备。' },
-  { id:'28', code:'PollQuestionCard', tag:'v1.3 互动', isNew:true, name:'A vs B 投票灵魂拷问卡', sub:'双选项动态占比条，自然引导评论区互动站队。' },
-  { id:'29', code:'CodeDiffViewer', tag:'v1.3 极客', isNew:true, name:'红绿代码 Diff 对比窗', sub:'改前红删 vs 改后绿增，AI 编程复盘刚需。' },
-  { id:'30', code:'PixelRpgDialog', tag:'v1.3 像素', isNew:true, name:'像素复古游戏对话框', sub:'8-bit 硬边框打字机对白 + 经验值升级槽 LVL UP。' },
+  { id:'01', cat:'logic', feat:true, code:'PainStrikeCard', tag:'4种变体', isNew:true, name:'痛点划除反转卡', sub:'支持 strike / flip3d / stamp / slide-curtain 4种动效。' },
+  { id:'02', cat:'data', code:'StorageProgressCard', tag:'开源组件', name:'多轨扩容进度仪', sub:'数据增长、储存扩容、效率对比动态推进。' },
+  { id:'03', cat:'logic', code:'StepDeckGrid', tag:'开源组件', name:'多步渐进亮起网格', sub:'顶部进度条联动，逐格点亮方法论步骤。' },
+  { id:'04', cat:'tech', code:'NleTimelineCard', tag:'开源组件', name:'暗黑剪辑时间轴', sub:'多轨工作流 + 实时扫描游标，科技感拉满。' },
+  { id:'05', cat:'logic', code:'FormulaSynthesisBar', tag:'开源组件', name:'汇总公式条', sub:'双要素/方法论一键收束成高记忆点公式。' },
+  { id:'06', cat:'logic', code:'ActionChecklistCTA', tag:'开源组件', name:'三步打卡转化 CTA', sub:'高转化渐变主按钮 + 随口播逐条打勾清单。' },
+  { id:'07', cat:'logic', code:'CompareVersusCards', tag:'开源组件', name:'左右 PK 对比卡', sub:'传统 vs 新方案高反差对决 + 中央 VS 徽章。' },
+  { id:'08', cat:'logic', code:'FlowchartPipeline', tag:'开源组件', name:'多节点流程管道', sub:'3~4 节点水平流程，示范中国红主色切换。' },
+  { id:'09', cat:'tech', code:'TerminalRunCard', tag:'开源组件', name:'极客终端逐行运行', sub:'命令与状态回显逐行打印，AI 科技深邃风。' },
+  { id:'10', cat:'logic', code:'BentoFocusGrid', tag:'开源组件', name:'便当盒聚光网格', sub:'1 大 + 2 小非对称 Bento，轻卡通插画风。' },
+  { id:'11', cat:'logic', code:'ParagraphHighlightCard', tag:'开源组件', name:'段落荧光笔划重点', sub:'书摘/干货金句动态荧光高亮，极简扁平风。' },
+  { id:'12', cat:'logic', code:'ChatAIFlowCard', tag:'开源组件', name:'AI 对话气泡流', sub:'提问 → AI 回复依次弹出，适合 Prompt 实操。' },
+  { id:'13', cat:'vertical', feat:true, code:'ViralSplitOpener', tag:'v1.1 竖屏', isNew:true, name:'杂志感开场 + 动态分屏', sub:'0秒大字冲击 + 上方演示窗与环绕气泡 + 下方完整人像。' },
+  { id:'14', cat:'vertical', code:'NotificationCascadeStack', tag:'v1.1 竖屏', isNew:true, name:'iOS 推送瀑布流 + 划重点', sub:'真实消息/评论瀑布流弹出 + 底部荧光笔动态提炼金句。' },
+  { id:'15', cat:'vertical', feat:true, code:'LiveCodeToVideoSplit', tag:'v1.1 竖屏', isNew:true, name:'暗黑 IDE + 激光扫描成片', sub:'上方逐行敲代码，下方激光扫过线稿实时变 2.5D 成片。' },
+  { id:'16', cat:'vertical', feat:true, code:'UglyPPTCrashMockup', tag:'v1.1 竖屏', isNew:true, name:'老式 PPT 窗口 + 警示带', sub:'反差拉满的旧方案吐槽窗 + 斜向红警示带 + 聚光灯悬念。' },
+  { id:'17', cat:'vertical', code:'DirectorClapperboardFlip', tag:'v1.1 竖屏', name:'审美对比仪 + 电影打板翻页', sub:'双条数据对比平滑 180° 3D 翻转为电影打板导演卡。' },
+  { id:'18', cat:'data', feat:true, code:'AnimatedLineChart', tag:'v1.3 数据', isNew:true, name:'动态 SVG 折线增长图', sub:'曲线随口播丝滑绘制 + 峰值拐点高亮标注。' },
+  { id:'19', cat:'data', code:'BarRaceCompare', tag:'v1.3 数据', isNew:true, name:'动态横向柱状对比图', sub:'多模型跑分、耗时与成本差距动态生长对比。' },
+  { id:'20', cat:'data', feat:true, code:'KpiCounterRoll', tag:'v1.3 数据', isNew:true, name:'核心指标数字滚动大卡', sub:'大字号数字快速滚动落定 + 趋势涨跌徽章。' },
+  { id:'21', cat:'data', code:'DonutShareChart', tag:'v1.3 数据', isNew:true, name:'动态环形占比图', sub:'时间分配、预算拆解与流量占比一眼看懂。' },
+  { id:'22', cat:'tech', feat:true, code:'MacStudioFrame', tag:'v1.3 真机', isNew:true, name:'Mac 显示器真机外框', sub:'铝合金窄边屏幕 + 底座支架，嵌入录屏高级感拉满。' },
+  { id:'23', cat:'tech', code:'PhoneMockupShowcase', tag:'v1.3 真机', isNew:true, name:'iPhone 灵动岛真机壳', sub:'竖屏 App/小程序/主页演示神器 + 右侧卖点条。' },
+  { id:'24', cat:'logic', code:'MatrixQuadrant2x2', tag:'v1.3 逻辑', isNew:true, name:'2×2 四象限法则图', sub:'商业定位与工具象限对比，瞬间拉出咨询报告感。' },
+  { id:'25', cat:'logic', code:'TimelineMilestone', tag:'v1.3 逻辑', isNew:true, name:'里程碑纵向时间轴', sub:'产品迭代史、AI 发展线与个人成长轨迹展示。' },
+  { id:'26', cat:'logic', code:'QuoteSpotlightCard', tag:'v1.3 逻辑', isNew:true, name:'金句 / 书摘聚光卡', sub:'超大引号 + 高对比排版 + 署名出处。' },
+  { id:'27', cat:'logic', code:'ScorecardRating', tag:'v1.3 评测', isNew:true, name:'多维度测评打分卡', sub:'百分制总分 + 细项进度条，软件/模型测评必备。' },
+  { id:'28', cat:'logic', code:'PollQuestionCard', tag:'v1.3 互动', isNew:true, name:'A vs B 投票灵魂拷问卡', sub:'双选项动态占比条，自然引导评论区互动站队。' },
+  { id:'29', cat:'tech', code:'CodeDiffViewer', tag:'v1.3 极客', isNew:true, name:'红绿代码 Diff 对比窗', sub:'改前红删 vs 改后绿增，AI 编程复盘刚需。' },
+  { id:'30', cat:'tech', feat:true, code:'PixelRpgDialog', tag:'v1.3 像素', isNew:true, name:'像素复古游戏对话框', sub:'8-bit 硬边框打字机对白 + 经验值升级槽 LVL UP。' },
 ];
 const wall = document.getElementById('compWall');
-COMPS.forEach(c => {
-  const div = document.createElement('div');
-  div.className = 'comp-card';
-  const gifPath = `previews/comp_${c.id}.gif`;
-  div.innerHTML = `
-    <div class="comp-top"><span class="comp-num">${c.id} · ${c.code}</span><span class="comp-tag${c.isNew?' new':''}">${c.tag}</span></div>
-    <img class="comp-gif" src="${gifPath}" alt="${c.name}" />
-    <div class="comp-name">${c.name}</div>
-    <div class="comp-sub">${c.sub}</div>`;
-  div.onclick = () => {
-    document.getElementById('lbTitle').textContent = `${c.id} · ${c.code} — ${c.name}`;
-    document.getElementById('lbImg').src = gifPath;
-    document.getElementById('lb').classList.add('open');
+function renderWall(cat) {
+  wall.innerHTML = '';
+  const list = cat === 'all' ? COMPS : cat === 'featured' ? COMPS.filter(c => c.feat) : COMPS.filter(c => c.cat === cat);
+  list.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'comp-card';
+    const gifPath = `previews/comp_${c.id}.gif`;
+    div.innerHTML = `
+      <div class="comp-top"><span class="comp-num">${c.id} · ${c.code}</span><span class="comp-tag${c.isNew?' new':''}">${c.tag}</span></div>
+      <img class="comp-gif" src="${gifPath}" alt="${c.name}" loading="lazy" decoding="async" />
+      <div class="comp-name">${c.name}</div>
+      <div class="comp-sub">${c.sub}</div>`;
+    div.onclick = () => {
+      document.getElementById('lbTitle').textContent = `${c.id} · ${c.code} — ${c.name}`;
+      document.getElementById('lbImg').src = gifPath;
+      document.getElementById('lb').classList.add('open');
+    };
+    wall.appendChild(div);
+  });
+}
+document.querySelectorAll('#catBar .cat-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#catBar .cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderWall(btn.dataset.cat);
   };
-  wall.appendChild(div);
 });
+renderWall('featured');
 
 let pgVariant = 'strike', t1 = null, t2 = null;
 function replayPg() {
@@ -558,7 +606,10 @@ PALETTES.forEach(p => {
   btn.onclick = () => { document.documentElement.style.setProperty('--c1', p.c1); document.documentElement.style.setProperty('--c2', p.c2); replayPg(); };
   palBar.appendChild(btn);
 });
-function playSfx(name) { const a = new Audio('sfx/' + name); a.volume = 0.65; a.play().catch(()=>{}); }
+function playSfx(name) { const a = new Audio('sfx/' + name); a.volume = 0.72; a.play().catch(()=>{}); }
+let curBgm = null;
+function stopBgm() { if (curBgm) { curBgm.pause(); curBgm.currentTime = 0; curBgm = null; } }
+function playBgm(name) { stopBgm(); curBgm = new Audio('bgm/' + name); curBgm.volume = 0.55; curBgm.play().catch(()=>{}); }
 </script>
 </body>
 </html>
