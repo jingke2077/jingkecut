@@ -231,10 +231,10 @@
     <div class="tier-card tier-free">
       <div>
         <div class="tier-badges"><span class="tbadge f1">所有人免费</span><span class="tbadge f2">MIT 开源组件库</span></div>
-        <h2>jingke2077 Kit 1.0</h2>
-        <div class="desc">开放全部 12 个零抖动 Remotion 整镜组件源码 + 4 风格×8 色组×4 画幅主题引擎，在线看动图效果、直接下载复用。</div>
+        <h2>jingke2077 Kit 1.1</h2>
+        <div class="desc">开放全部 17 个零抖动 Remotion 整镜组件源码 + 4 风格×8 色组×4 画幅主题引擎，在线看动图效果、直接下载复用。</div>
         <ul class="tier-list">
-          <li>12 个高质感 Remotion 组件完整源码</li>
+          <li>17 个高质感 Remotion 组件完整源码（含 v1.1 新增 5 套竖屏爆款组件）</li>
           <li>4 风格骨架 × 8 热插拔主色组 × 4 画幅配置</li>
           <li>在线交互调参台 + 实时循环 GIF 预览</li>
           <li>开源在 GitHub，持续扩充公开组件</li>
@@ -353,7 +353,7 @@
     </div>
   </div>
 
-  <div class="sec-title" id="components">三、全部 12 个免费开源 Remotion 组件（点击任意卡片放大查看）</div>
+  <div class="sec-title" id="components">三、全部 17 个免费开源 Remotion 组件（点击任意卡片放大查看）</div>
   <div class="comp-grid" id="compWall"></div>
 
   <div class="sec-title" id="audio">四、音效与音乐库体系（点击试听开源 CC0 音效）</div>
@@ -444,6 +444,11 @@ const COMPS = [
   { id:'10', code:'BentoFocusGrid', tag:'开源组件', name:'便当盒聚光网格', sub:'1 大 + 2 小非对称 Bento，轻卡通插画风。' },
   { id:'11', code:'ParagraphHighlightCard', tag:'开源组件', name:'段落荧光笔划重点', sub:'书摘/干货金句动态荧光高亮，极简扁平风。' },
   { id:'12', code:'ChatAIFlowCard', tag:'开源组件', name:'AI 对话气泡流', sub:'提问 → AI 回复依次弹出，适合 Prompt 实操。' },
+  { id:'13', code:'ViralSplitOpener', tag:'v1.1 新增', isNew:true, name:'杂志感开场 + 动态分屏', sub:'0秒大字冲击 + 上方演示窗与环绕气泡 + 下方完整人像。' },
+  { id:'14', code:'NotificationCascadeStack', tag:'v1.1 新增', isNew:true, name:'iOS 推送瀑布流 + 划重点', sub:'真实消息/评论瀑布流弹出 + 底部荧光笔动态提炼金句。' },
+  { id:'15', code:'LiveCodeToVideoSplit', tag:'v1.1 新增', isNew:true, name:'暗黑 IDE + 激光扫描成片', sub:'上方逐行敲代码，下方激光扫过线稿实时变 2.5D 成片。' },
+  { id:'16', code:'UglyPPTCrashMockup', tag:'v1.1 新增', isNew:true, name:'老式 PPT 窗口 + 警示带', sub:'反差拉满的旧方案吐槽窗 + 斜向红警示带 + 聚光灯悬念。' },
+  { id:'17', code:'DirectorClapperboardFlip', tag:'v1.1 新增', isNew:true, name:'审美对比仪 + 电影打板翻页', sub:'双条数据对比平滑 180° 3D 翻转为电影打板导演卡。' },
 ];
 const wall = document.getElementById('compWall');
 COMPS.forEach(c => {

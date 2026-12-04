@@ -4,7 +4,7 @@
 
 **零抖动、可热换肤的 Remotion AI 口播动效组件库与主题引擎**
 
-4 套视觉风格骨架 × 8 套热插拔主色组 × 4 种标准画幅 × 12 个即插即用整镜组件
+4 套视觉风格骨架 × 8 套热插拔主色组 × 4 种标准画幅 × **17 个**即插即用整镜组件（`v1.1` 新增 5 套竖屏爆款组件）
 
 [![Live Demo](https://img.shields.io/badge/🌐_在线预览与调参台-jingkestudy.cn-4F46E5?style=for-the-badge)](https://jingkestudy.cn)
 [![JUKU English](https://img.shields.io/badge/📘_作者自研-句趣英语系统-F97316?style=for-the-badge)](https://english.jingkestudy.cn)
@@ -48,7 +48,7 @@
 | 渐变主按钮 + 随口播逐条打勾 | 传统 vs 新方案高反差对决 | 命令与状态逐行打印 · AI 科技风 |
 
 <details>
-<summary><b>📦 点击展开查看全部 12 个开源组件与 8 个 CC0 音效清单</b></summary>
+<summary><b>📦 点击展开查看全部 17 个开源组件与 8 个 CC0 音效清单</b></summary>
 
 1. `PainStrikeCard` — 痛点反转卡（内置 `strike` / `flip3d` / `stamp` / `slide-curtain` 4 种变体）
 2. `StorageProgressCard` — 多轨容量/指标扩容进度仪
@@ -62,6 +62,11 @@
 10. `BentoFocusGrid` — 非对称便当盒聚光网格
 11. `ParagraphHighlightCard` — 长文/干货段落荧光笔划重点
 12. `ChatAIFlowCard` — AI / 用户对话气泡流
+13. **`ViralSplitOpener`（v1.1 新增）** — 杂志感大字开场 + 动态上下分屏 + 环绕追问气泡
+14. **`NotificationCascadeStack`（v1.1 新增）** — iOS 推送消息瀑布流 + 荧光笔动态划重点
+15. **`LiveCodeToVideoSplit`（v1.1 新增）** — 暗黑 IDE 敲代码 + 激光扫描线实时把线稿渲染成片
+16. **`UglyPPTCrashMockup`（v1.1 新增）** — 老式 PPT 窗口 + 斜向红警示带砸印 + 底部聚光灯悬念
+17. **`DirectorClapperboardFlip`（v1.1 新增）** — 审美对比进度条 → 电影打板 180° 3D 翻页
 
 内置 8 个可商用 CC0 高频交互卡点音效（`docs/sfx/`）：`whoosh`、`whoosh2`、`pop`、`spring`、`impact`、`tick`、`confirm`、`sparkle`。
 
@@ -124,9 +129,9 @@ export const MyScene = () => (
 
 本项目由作者自己在真实自媒体频道中高频实战驱动，**会持续长期迭代公开组件**：
 
-- [x] **v1.0（当前版本）**：12 个零抖动核心整镜组件 + 4×8×4 正交主题引擎 + 8 个 CC0 音效 + 在线交互预览站（[jingkestudy.cn](https://jingkestudy.cn)）
-- [ ] **v1.1（即将更新）**：新增原创 AI 垫底纯音乐（口播防抢词标准）试听包 + 更多组件多变体参数（为 `CompareVersusCards`、`StepDeckGrid` 增加交互变体）
-- [ ] **v1.2**：公开组件扩充至 **20+ 个**（新增数据图表、代码 Diff 演示、手机真机壳、弹幕评论墙等高频口播组件）
+- [x] **v1.0**：12 个零抖动核心整镜组件 + 4×8×4 正交主题引擎 + 8 个 CC0 音效 + 在线交互预览站（[jingkestudy.cn](https://jingkestudy.cn)）
+- [x] **v1.1（当前版本）**：新增 5 套实战沉淀的竖屏高质感组件（`ViralSplitOpener`、`NotificationCascadeStack`、`LiveCodeToVideoSplit`、`UglyPPTCrashMockup`、`DirectorClapperboardFlip`），组件总数扩充至 **17 个**
+- [ ] **v1.2**：新增原创 AI 垫底纯音乐（口播防抢词标准）试听包 + 公开组件扩充至 **22+ 个**
 - [ ] **v1.3**：提供 `npx create-jingkecut` 一键脚手架与完整示例字幕对轨 Demo
 
 欢迎点右上角 ⭐ **Star** 或 **Watch**，第一时间收到新组件更新通知！

@@ -16,3 +16,11 @@ export {
   ParagraphHighlightCard,
   ChatAIFlowCard,
 } from './motion-blocks';
+
+export {
+  ViralSplitOpener,
+  NotificationCascadeStack,
+  LiveCodeToVideoSplit,
+  UglyPPTCrashMockup,
+  DirectorClapperboardFlip,
+} from './vertical-blocks';
