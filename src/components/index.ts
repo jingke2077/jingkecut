@@ -46,3 +46,9 @@ export {
   CodeDiffViewer,
   PixelRpgDialog,
 } from './editorial-blocks';
+
+export {
+  CyberHudOverlay,
+  PixelAdventureStage,
+  Orbit3DMatrix,
+} from './showcase-blocks';

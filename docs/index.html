@@ -403,14 +403,16 @@
     </div>
   </div>
 
-  <div class="sec-title" id="components">三、全部 30 个免费开源 Remotion 组件（按分类按需加载，点击放大）</div>
+  <div class="sec-title" id="components">三、全部 33 个免费开源 Remotion 组件（6 大 AI 语义分类 · 按需加载，点击放大）</div>
   <div class="cat-bar" id="catBar">
-    <button class="cat-btn active" data-cat="featured">🔥 精选代表 (8)</button>
-    <button class="cat-btn" data-cat="vertical">🎬 竖屏与爆款开场 (5)</button>
-    <button class="cat-btn" data-cat="data">📊 数据与图表 (5)</button>
-    <button class="cat-btn" data-cat="tech">💻 真机与极客代码 (6)</button>
-    <button class="cat-btn" data-cat="logic">🧩 逻辑与互动排版 (14)</button>
-    <button class="cat-btn" data-cat="all">📦 查看全部 (30)</button>
+    <button class="cat-btn active" data-cat="featured">🔥 精选代表 (9)</button>
+    <button class="cat-btn" data-cat="hook_hero">⚡ 01 开场与奇观 (6)</button>
+    <button class="cat-btn" data-cat="compare_process">🔀 02 对比与流程 (6)</button>
+    <button class="cat-btn" data-cat="data_metrics">📊 03 数据与指标 (6)</button>
+    <button class="cat-btn" data-cat="editorial_story">💬 04 观点与叙事 (6)</button>
+    <button class="cat-btn" data-cat="code_device">💻 05 代码与真机 (5)</button>
+    <button class="cat-btn" data-cat="summary_cta">🧩 06 汇总与收口 (4)</button>
+    <button class="cat-btn" data-cat="all">📦 全部 (33)</button>
   </div>
   <div class="comp-grid" id="compWall"></div>
 
@@ -531,36 +533,39 @@
 
 <script>
 const COMPS = [
-  { id:'01', cat:'logic', feat:true, code:'PainStrikeCard', tag:'4种变体', isNew:true, name:'痛点划除反转卡', sub:'支持 strike / flip3d / stamp / slide-curtain 4种动效。' },
-  { id:'02', cat:'data', code:'StorageProgressCard', tag:'开源组件', name:'多轨扩容进度仪', sub:'数据增长、储存扩容、效率对比动态推进。' },
-  { id:'03', cat:'logic', code:'StepDeckGrid', tag:'开源组件', name:'多步渐进亮起网格', sub:'顶部进度条联动，逐格点亮方法论步骤。' },
-  { id:'04', cat:'tech', code:'NleTimelineCard', tag:'开源组件', name:'暗黑剪辑时间轴', sub:'多轨工作流 + 实时扫描游标，科技感拉满。' },
-  { id:'05', cat:'logic', code:'FormulaSynthesisBar', tag:'开源组件', name:'汇总公式条', sub:'双要素/方法论一键收束成高记忆点公式。' },
-  { id:'06', cat:'logic', code:'ActionChecklistCTA', tag:'开源组件', name:'三步打卡转化 CTA', sub:'高转化渐变主按钮 + 随口播逐条打勾清单。' },
-  { id:'07', cat:'logic', code:'CompareVersusCards', tag:'开源组件', name:'左右 PK 对比卡', sub:'传统 vs 新方案高反差对决 + 中央 VS 徽章。' },
-  { id:'08', cat:'logic', code:'FlowchartPipeline', tag:'开源组件', name:'多节点流程管道', sub:'3~4 节点水平流程，示范中国红主色切换。' },
-  { id:'09', cat:'tech', code:'TerminalRunCard', tag:'开源组件', name:'极客终端逐行运行', sub:'命令与状态回显逐行打印，AI 科技深邃风。' },
-  { id:'10', cat:'logic', code:'BentoFocusGrid', tag:'开源组件', name:'便当盒聚光网格', sub:'1 大 + 2 小非对称 Bento，轻卡通插画风。' },
-  { id:'11', cat:'logic', code:'ParagraphHighlightCard', tag:'开源组件', name:'段落荧光笔划重点', sub:'书摘/干货金句动态荧光高亮，极简扁平风。' },
-  { id:'12', cat:'logic', code:'ChatAIFlowCard', tag:'开源组件', name:'AI 对话气泡流', sub:'提问 → AI 回复依次弹出，适合 Prompt 实操。' },
-  { id:'13', cat:'vertical', feat:true, code:'ViralSplitOpener', tag:'v1.1 竖屏', isNew:true, name:'杂志感开场 + 动态分屏', sub:'0秒大字冲击 + 上方演示窗与环绕气泡 + 下方完整人像。' },
-  { id:'14', cat:'vertical', code:'NotificationCascadeStack', tag:'v1.1 竖屏', isNew:true, name:'iOS 推送瀑布流 + 划重点', sub:'真实消息/评论瀑布流弹出 + 底部荧光笔动态提炼金句。' },
-  { id:'15', cat:'vertical', feat:true, code:'LiveCodeToVideoSplit', tag:'v1.1 竖屏', isNew:true, name:'暗黑 IDE + 激光扫描成片', sub:'上方逐行敲代码，下方激光扫过线稿实时变 2.5D 成片。' },
-  { id:'16', cat:'vertical', feat:true, code:'UglyPPTCrashMockup', tag:'v1.1 竖屏', isNew:true, name:'老式 PPT 窗口 + 警示带', sub:'反差拉满的旧方案吐槽窗 + 斜向红警示带 + 聚光灯悬念。' },
-  { id:'17', cat:'vertical', code:'DirectorClapperboardFlip', tag:'v1.1 竖屏', name:'审美对比仪 + 电影打板翻页', sub:'双条数据对比平滑 180° 3D 翻转为电影打板导演卡。' },
-  { id:'18', cat:'data', feat:true, code:'AnimatedLineChart', tag:'v1.3 数据', isNew:true, name:'动态 SVG 折线增长图', sub:'曲线随口播丝滑绘制 + 峰值拐点高亮标注。' },
-  { id:'19', cat:'data', code:'BarRaceCompare', tag:'v1.3 数据', isNew:true, name:'动态横向柱状对比图', sub:'多模型跑分、耗时与成本差距动态生长对比。' },
-  { id:'20', cat:'data', feat:true, code:'KpiCounterRoll', tag:'v1.3 数据', isNew:true, name:'核心指标数字滚动大卡', sub:'大字号数字快速滚动落定 + 趋势涨跌徽章。' },
-  { id:'21', cat:'data', code:'DonutShareChart', tag:'v1.3 数据', isNew:true, name:'动态环形占比图', sub:'时间分配、预算拆解与流量占比一眼看懂。' },
-  { id:'22', cat:'tech', feat:true, code:'MacStudioFrame', tag:'v1.3 真机', isNew:true, name:'Mac 显示器真机外框', sub:'铝合金窄边屏幕 + 底座支架，嵌入录屏高级感拉满。' },
-  { id:'23', cat:'tech', code:'PhoneMockupShowcase', tag:'v1.3 真机', isNew:true, name:'iPhone 灵动岛真机壳', sub:'竖屏 App/小程序/主页演示神器 + 右侧卖点条。' },
-  { id:'24', cat:'logic', code:'MatrixQuadrant2x2', tag:'v1.3 逻辑', isNew:true, name:'2×2 四象限法则图', sub:'商业定位与工具象限对比，瞬间拉出咨询报告感。' },
-  { id:'25', cat:'logic', code:'TimelineMilestone', tag:'v1.3 逻辑', isNew:true, name:'里程碑纵向时间轴', sub:'产品迭代史、AI 发展线与个人成长轨迹展示。' },
-  { id:'26', cat:'logic', code:'QuoteSpotlightCard', tag:'v1.3 逻辑', isNew:true, name:'金句 / 书摘聚光卡', sub:'超大引号 + 高对比排版 + 署名出处。' },
-  { id:'27', cat:'logic', code:'ScorecardRating', tag:'v1.3 评测', isNew:true, name:'多维度测评打分卡', sub:'百分制总分 + 细项进度条，软件/模型测评必备。' },
-  { id:'28', cat:'logic', code:'PollQuestionCard', tag:'v1.3 互动', isNew:true, name:'A vs B 投票灵魂拷问卡', sub:'双选项动态占比条，自然引导评论区互动站队。' },
-  { id:'29', cat:'tech', code:'CodeDiffViewer', tag:'v1.3 极客', isNew:true, name:'红绿代码 Diff 对比窗', sub:'改前红删 vs 改后绿增，AI 编程复盘刚需。' },
-  { id:'30', cat:'tech', feat:true, code:'PixelRpgDialog', tag:'v1.3 像素', isNew:true, name:'像素复古游戏对话框', sub:'8-bit 硬边框打字机对白 + 经验值升级槽 LVL UP。' },
+  { id:'01', cat:'hook_hero', feat:true, code:'PainStrikeCard', tag:'4种变体', isNew:true, name:'痛点划除反转卡', sub:'支持 strike / flip3d / stamp / slide-curtain 4种动效。' },
+  { id:'02', cat:'data_metrics', code:'StorageProgressCard', tag:'数据指标', name:'多轨扩容进度仪', sub:'数据增长、储存扩容、效率对比动态推进。' },
+  { id:'03', cat:'compare_process', code:'StepDeckGrid', tag:'对比流程', name:'多步渐进亮起网格', sub:'顶部进度条联动，逐格点亮方法论步骤。' },
+  { id:'04', cat:'summary_cta', code:'NleTimelineCard', tag:'汇总收口', name:'暗黑剪辑时间轴', sub:'多轨工作流 + 实时扫描游标，科技感拉满。' },
+  { id:'05', cat:'summary_cta', code:'FormulaSynthesisBar', tag:'汇总收口', name:'汇总公式条', sub:'双要素/方法论一键收束成高记忆点公式。' },
+  { id:'06', cat:'summary_cta', code:'ActionChecklistCTA', tag:'汇总收口', name:'三步站内互动打卡卡', sub:'高转化渐变主按钮 + 随口播逐条打勾清单。' },
+  { id:'07', cat:'compare_process', code:'CompareVersusCards', tag:'对比流程', name:'左右 PK 对比卡', sub:'传统 vs 新方案高反差对决 + 中央 VS 徽章。' },
+  { id:'08', cat:'compare_process', code:'FlowchartPipeline', tag:'对比流程', name:'多节点流程管道', sub:'3~4 节点水平流程，示范中国红主色切换。' },
+  { id:'09', cat:'code_device', code:'TerminalRunCard', tag:'代码真机', name:'极客终端逐行运行', sub:'命令与状态回显逐行打印，AI 科技深邃风。' },
+  { id:'10', cat:'summary_cta', code:'BentoFocusGrid', tag:'汇总收口', name:'便当盒聚光网格', sub:'1 大 + 2 小非对称 Bento，轻卡通插画风。' },
+  { id:'11', cat:'editorial_story', code:'ParagraphHighlightCard', tag:'观点叙事', name:'段落荧光笔划重点', sub:'书摘/干货金句动态荧光高亮，极简扁平风。' },
+  { id:'12', cat:'editorial_story', code:'ChatAIFlowCard', tag:'观点叙事', name:'AI 对话气泡流', sub:'提问 → AI 回复依次弹出，适合 Prompt 实操。' },
+  { id:'13', cat:'hook_hero', feat:true, code:'ViralSplitOpener', tag:'开场奇观', isNew:true, name:'杂志感开场 + 动态分屏', sub:'0秒大字冲击 + 上方演示窗与环绕气泡 + 下方完整人像。' },
+  { id:'14', cat:'editorial_story', code:'NotificationCascadeStack', tag:'观点叙事', name:'iOS 推送瀑布流 + 划重点', sub:'真实消息/评论瀑布流弹出 + 底部荧光笔动态提炼金句。' },
+  { id:'15', cat:'code_device', feat:true, code:'LiveCodeToVideoSplit', tag:'代码真机', name:'暗黑 IDE + 激光扫描成片', sub:'上方逐行敲代码，下方激光扫过线稿实时变 2.5D 成片。' },
+  { id:'16', cat:'hook_hero', code:'UglyPPTCrashMockup', tag:'开场奇观', name:'老式 PPT 窗口 + 警示带', sub:'反差拉满的旧方案吐槽窗 + 斜向红警示带 + 聚光灯悬念。' },
+  { id:'17', cat:'compare_process', code:'DirectorClapperboardFlip', tag:'对比流程', name:'审美对比仪 + 电影打板翻页', sub:'双条数据对比平滑 180° 3D 翻转为电影打板导演卡。' },
+  { id:'18', cat:'data_metrics', feat:true, code:'AnimatedLineChart', tag:'数据指标', name:'动态 SVG 折线增长图', sub:'曲线随口播丝滑绘制 + 峰值拐点高亮标注。' },
+  { id:'19', cat:'data_metrics', code:'BarRaceCompare', tag:'数据指标', name:'动态横向柱状对比图', sub:'多模型跑分、耗时与成本差距动态生长对比。' },
+  { id:'20', cat:'data_metrics', feat:true, code:'KpiCounterRoll', tag:'数据指标', name:'核心指标数字滚动大卡', sub:'大字号数字快速滚动落定 + 趋势涨跌徽章。' },
+  { id:'21', cat:'data_metrics', code:'DonutShareChart', tag:'数据指标', name:'动态环形占比图', sub:'时间分配、预算拆解与流量占比一眼看懂。' },
+  { id:'22', cat:'code_device', feat:true, code:'MacStudioFrame', tag:'代码真机', name:'Mac 显示器真机外框', sub:'铝合金窄边屏幕 + 底座支架，嵌入录屏高级感拉满。' },
+  { id:'23', cat:'code_device', code:'PhoneMockupShowcase', tag:'代码真机', name:'iPhone 灵动岛真机壳', sub:'竖屏 App/小程序/主页演示神器 + 右侧卖点条。' },
+  { id:'24', cat:'compare_process', code:'MatrixQuadrant2x2', tag:'对比流程', name:'2×2 四象限法则图', sub:'商业定位与工具象限对比，瞬间拉出咨询报告感。' },
+  { id:'25', cat:'compare_process', code:'TimelineMilestone', tag:'对比流程', name:'里程碑纵向时间轴', sub:'产品迭代史、AI 发展线与个人成长轨迹展示。' },
+  { id:'26', cat:'editorial_story', code:'QuoteSpotlightCard', tag:'观点叙事', name:'金句 / 书摘聚光卡', sub:'超大引号 + 高对比排版 + 署名出处。' },
+  { id:'27', cat:'data_metrics', code:'ScorecardRating', tag:'数据指标', name:'多维度测评打分卡', sub:'百分制总分 + 细项进度条，软件/模型测评必备。' },
+  { id:'28', cat:'editorial_story', code:'PollQuestionCard', tag:'观点叙事', name:'A vs B 投票灵魂拷问卡', sub:'双选项动态占比条，自然引导评论区互动站队。' },
+  { id:'29', cat:'code_device', code:'CodeDiffViewer', tag:'代码真机', name:'红绿代码 Diff 对比窗', sub:'改前红删 vs 改后绿增，AI 编程复盘刚需。' },
+  { id:'30', cat:'editorial_story', code:'PixelRpgDialog', tag:'观点叙事', name:'像素复古游戏对话框', sub:'8-bit 硬边框打字机对白 + 经验值升级槽 LVL UP。' },
+  { id:'31', cat:'hook_hero', feat:true, ext:'jpg', code:'CyberHudOverlay', tag:'v1.5 奇观', isNew:true, name:'双层赛博全息 HUD', sub:'反向旋转雷达环 + 边缘代码流 + 实时音频频谱 + 激光扫屏。' },
+  { id:'32', cat:'hook_hero', feat:true, ext:'jpg', code:'PixelAdventureStage', tag:'v1.5 奇观', isNew:true, name:'8-bit 像素游戏冒险舞台', sub:'可动像素主角跑跳顶盲盒 + 像素橘猫 + 0→100 满级礼花。' },
+  { id:'33', cat:'hook_hero', feat:true, ext:'jpg', code:'Orbit3DMatrix', tag:'v1.5 奇观', isNew:true, name:'真 3D 透视双层环绕矩阵', sub:'针孔透视 + 前后遮挡 + rotateY 切向偏转 + 流动 3D 网格。' },
 ];
 const wall = document.getElementById('compWall');
 function renderWall(cat) {
@@ -569,7 +574,7 @@ function renderWall(cat) {
   list.forEach(c => {
     const div = document.createElement('div');
     div.className = 'comp-card';
-    const gifPath = `previews/comp_${c.id}.gif`;
+    const gifPath = `previews/comp_${c.id}.${c.ext || 'gif'}`;
     div.innerHTML = `
       <div class="comp-top"><span class="comp-num">${c.id} · ${c.code}</span><span class="comp-tag${c.isNew?' new':''}">${c.tag}</span></div>
       <img class="comp-gif" src="${gifPath}" alt="${c.name}" loading="lazy" decoding="async" />

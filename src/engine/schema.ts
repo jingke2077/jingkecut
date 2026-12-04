@@ -30,14 +30,20 @@ export type ComponentName =
   | 'ScorecardRating'
   | 'PollQuestionCard'
   | 'CodeDiffViewer'
-  | 'PixelRpgDialog';
+  | 'PixelRpgDialog'
+  | 'CyberHudOverlay'
+  | 'PixelAdventureStage'
+  | 'Orbit3DMatrix';
 
 export type PipMode =
   | 'full'
   | 'split-bottom'
+  | 'top-portrait'
+  | 'center-stage'
+  | 'director-cam-right'
+  | 'director-cam-left'
   | 'circle-right'
   | 'circle-left'
-  | 'top-portrait'
   | 'hidden';
 
 export type SfxName =

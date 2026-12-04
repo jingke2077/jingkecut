@@ -4,7 +4,7 @@
 
 **零抖动、可热换肤的 Remotion AI 口播动效组件库与主题引擎**
 
-**8 套**视觉风格骨架 × **8 套**热插拔主色组 × **4 种**标准画幅 × **30 个**零抖动组件 × **JSON 驱动一键渲染引擎（`v1.3`）**
+**8 套**视觉风格骨架 × **8 套**热插拔主色组 × **4 种**标准画幅 × **33 个（6 大 AI 语义分类）**零抖动组件 × **JSON 驱动一键渲染引擎（`v1.5`）**
 
 [![Live Demo](https://img.shields.io/badge/🌐_在线预览与调参台-jingkestudy.cn-4F46E5?style=for-the-badge)](https://jingkestudy.cn)
 [![JUKU English](https://img.shields.io/badge/📘_作者自研-句趣英语系统-F97316?style=for-the-badge)](https://english.jingkestudy.cn)
@@ -48,45 +48,28 @@
 | 渐变主按钮 + 随口播逐条打勾 | 传统 vs 新方案高反差对决 | 命令与状态逐行打印 · AI 科技风 |
 
 <details>
-<summary><b>📦 点击展开查看全部 30 个开源组件、8 套风格与 8 个 CC0 音效清单</b></summary>
+<summary><b>📦 点击展开查看全部 33 个开源组件（按 6 大 AI 语义分类）、8 套风格与 16 个 CC0 音效清单</b></summary>
 
-**8 套视觉风格骨架（`src/lib/themes.ts`）**：`25d-product`、`flat-editorial`、`cartoon-playful`、`ai-cyber`、**`pixel-retro`（像素复古）**、**`notion-paper`（纸感手账）**、**`apple-keynote`（苹果发布会）**、**`glass-os`（毛玻璃 OS）**。
+> 🤖 **AI 自动匹配专用注册表**：项目根目录新增 **`registry/components.json`** 与 **`AI_GUIDE.md`**，把全部 33 个组件按视频叙事意图拆分为 **6 大语义分类**（附 `whenToUse` 口播触发词、`supportedAspects` 适配画幅与 `exampleProps`），让 DeepSeek / Cursor / Claude / Trae 两步精准命中组件！
 
-**30 个即插即用组件（全部接入 JSON 驱动引擎）**：
-1. `PainStrikeCard` — 痛点反转卡（4 种变体：`strike` / `flip3d` / `stamp` / `slide-curtain`）
-2. `StorageProgressCard` — 多轨容量/指标扩容进度仪
-3. `StepDeckGrid` — 2×3 多步渐进亮起网格 + 顶部联动进度条
-4. `NleTimelineCard` — 暗黑多轨剪辑/自动化时间轴
-5. `FormulaSynthesisBar` — 双要素汇总公式条（`A + B ＝ C`）
-6. `ActionChecklistCTA` — 渐变主按钮 + 三步逐条打勾行动清单
-7. `CompareVersusCards` — 左右方案 PK 对比卡 + VS 徽章
-8. `FlowchartPipeline` — 多节点水平流程管道
-9. `TerminalRunCard` — 极客终端逐行打印命令与回显
-10. `BentoFocusGrid` — 非对称便当盒聚光网格
-11. `ParagraphHighlightCard` — 长文/干货段落荧光笔划重点
-12. `ChatAIFlowCard` — AI / 用户对话气泡流
-13. `ViralSplitOpener` — 杂志感大字开场 + 动态上下分屏 + 环绕追问气泡
-14. `NotificationCascadeStack` — iOS 推送消息瀑布流 + 荧光笔动态划重点
-15. `LiveCodeToVideoSplit` — 暗黑 IDE 敲代码 + 激光扫描线实时成片
-16. `UglyPPTCrashMockup` — 老式 PPT 窗口 + 斜向红警示带 + 聚光灯悬念
-17. `DirectorClapperboardFlip` — 审美对比进度条 → 电影打板 180° 3D 翻页
-18. **`AnimatedLineChart`（v1.3 数据）** — 动态 SVG 折线增长图 + 峰值拐点标注
-19. **`BarRaceCompare`（v1.3 数据）** — 动态横向柱状对比图
-20. **`KpiCounterRoll`（v1.3 数据）** — 核心指标数字滚动大卡 + 趋势箭头
-21. **`DonutShareChart`（v1.3 数据）** — SVG 动态环形占比图 + 图例
-22. **`MacStudioFrame`（v1.3 真机）** — 铝合金 Mac 显示器真机外框 + 支架底座
-23. **`PhoneMockupShowcase`（v1.3 真机）** — iPhone 灵动岛竖屏真机壳
-24. **`MatrixQuadrant2x2`（v1.3 逻辑）** — 2×2 四象限法则图
-25. **`TimelineMilestone`（v1.3 逻辑）** — 里程碑纵向时间轴
-26. **`QuoteSpotlightCard`（v1.3 逻辑）** — 名人金句 / 书摘聚光卡
-27. **`ScorecardRating`（v1.3 评测）** — 多维度百分制测评打分卡
-28. **`PollQuestionCard`（v1.3 互动）** — A vs B 投票进度条灵魂拷问卡
-29. **`CodeDiffViewer`（v1.3 极客）** — 红绿代码 Diff 对比窗
-30. **`PixelRpgDialog`（v1.3 像素）** — 像素复古游戏对话框 + 经验值升级条
+**8 套视觉风格骨架（`src/lib/themes.ts`）**：`25d-product`、`flat-editorial`、`cartoon-playful`、`ai-cyber`、`pixel-retro`（像素复古）、`notion-paper`（纸感手账）、`apple-keynote`（苹果发布会）、`glass-os`（毛玻璃 OS）。
 
-内置 **16 个可商用 CC0 高频卡点音效**（`docs/sfx/`）：`whoosh`、`whoosh2`、`pop`、`spring`、`impact`、`tick`、`confirm`、`sparkle`、`typewriter`、`clapper`、`stamp`、`notify`、`pixel_up`、`riser`、`glitch`、`chime`。
+**9 种灵动出镜模式（`pipMode`，告别呆板圆形横移）**：`full` · `split-bottom` · `top-portrait` · **`center-stage`** · **`director-cam-right`（推荐！圆角竖窗保留手势）** · **`director-cam-left`** · `circle-right` · `circle-left` · `hidden`。
 
-内置 **4 首低通防抢词口播 BGM 循环版**（`docs/bgm/`）：`bgm_tech.mp3`（轻科技律动）、`bgm_curious.mp3`（轻快探索）、`bgm_reflect.mp3`（温润思辨）、`bgm_keynote.mp3`（大气发布）。
+**33 个即插即用组件（按 6 大 AI 语义分类，全部接入 JSON 驱动引擎）**：
+- **01 · 开场钩子 & 视觉奇观（`hook_hero`，6 个）**：`ViralSplitOpener` · `PainStrikeCard`（4 变体）· `UglyPPTCrashMockup` · **`CyberHudOverlay`（v1.5 双层赛博全息 HUD）** · **`PixelAdventureStage`（v1.5 8-bit 可动像素游戏舞台）** · **`Orbit3DMatrix`（v1.5 真 3D 透视双层环绕矩阵）**
+- **02 · 对比 PK & 流程拆解（`compare_process`，6 个）**：`CompareVersusCards` · `FlowchartPipeline` · `StepDeckGrid` · `MatrixQuadrant2x2` · `TimelineMilestone` · `DirectorClapperboardFlip`
+- **03 · 数据图表 & 核心指标（`data_metrics`，6 个）**：`AnimatedLineChart` · `BarRaceCompare` · `KpiCounterRoll` · `DonutShareChart` · `StorageProgressCard` · `ScorecardRating`
+- **04 · 观点金句 & 互动叙事（`editorial_story`，6 个）**：`ParagraphHighlightCard` · `QuoteSpotlightCard` · `ChatAIFlowCard` · `NotificationCascadeStack` · `PollQuestionCard` · `PixelRpgDialog`
+- **05 · 代码终端 & 真机演示（`code_device`，5 个）**：`TerminalRunCard` · `CodeDiffViewer` · `LiveCodeToVideoSplit` · `MacStudioFrame` · `PhoneMockupShowcase`
+- **06 · 架构汇总 & 结尾收口（`summary_cta`，4 个）**：`BentoFocusGrid` · `NleTimelineCard` · `FormulaSynthesisBar` · `ActionChecklistCTA`
+
+**工程与防限流配套脚本（`scripts/`）**：
+- `scripts/import_srt.py` — 一键导入剪映 `.srt` 字幕生成骨架 JSON
+- `scripts/validate_plan.py` — 动态读取 `registry/components.json` 校验组件名/画幅/帧数 + **内置短视频防限流敏感词与零网址扫描（支持 `--strict-social`）**
+- `scripts/render_covers.py` — 一条命令同时输出 **`3:4`（`1080×1440`）+ `4:3`（`1440×1080`）双封面**
+
+内置 **16 个可商用 CC0 高频卡点音效**（`docs/sfx/`）与 **4 首低通防抢词口播 BGM 循环版**（`docs/bgm/`）。
 
 </details>
 

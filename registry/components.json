@@ -1,0 +1,355 @@
+{
+  "version": "1.5.0",
+  "description": "JingkeCut AI-Native 6-Category Semantic Component Registry. Designed so any LLM (DeepSeek / Cursor / Claude / Trae) routes spoken cues to the exact right Remotion component in 2 hops: Spoken Intent -> Category -> Component + Props.",
+  "styles": [
+    "25d-product", "flat-editorial", "cartoon-playful", "ai-cyber",
+    "pixel-retro", "notion-paper", "apple-keynote", "glass-os"
+  ],
+  "palettes": [
+    "indigo-coral", "crimson-gold", "klein-red", "emerald-amber",
+    "mango-sky", "cyber-cyan", "amber-obsidian", "rose-violet"
+  ],
+  "aspects": ["16:9", "4:3", "3:4", "9:16"],
+  "pipModes": {
+    "full": "全屏真人出镜（开场钩子/情绪转折）",
+    "split-bottom": "下方 64% 真人 + 上方组件演示（竖屏强对比）",
+    "top-portrait": "上方 45% 真人 + 下方总结卡片（收尾/金句）",
+    "center-stage": "居中主舞台人像（配合赛博HUD/像素/3D环绕）",
+    "director-cam-right": "右下角 236×310 圆角竖窗导演监视器（推荐！保留手势，告别呆板小圆球）",
+    "director-cam-left": "左下角 236×310 圆角竖窗导演监视器（保留手势）",
+    "circle-right": "右下角极简圆窗（克制点缀，单视频最多 1 处）",
+    "circle-left": "左下角极简圆窗（克制点缀，严禁反复左右乒乓横移）",
+    "hidden": "纯组件全屏展示（无出镜）"
+  },
+  "categories": [
+    {
+      "id": "hook_hero",
+      "nameZh": "01 · 开场钩子 & 视觉奇观",
+      "description": "用于前 3 秒抓眼球、痛点反转、以及赛博/像素/真 3D 环绕等高能视效场面"
+    },
+    {
+      "id": "compare_process",
+      "nameZh": "02 · 对比 PK & 流程拆解",
+      "description": "用于传统 vs 新方案对比、多步骤方法论、四象限分析、演进里程碑"
+    },
+    {
+      "id": "data_metrics",
+      "nameZh": "03 · 数据图表 & 核心指标",
+      "description": "用于增长曲线、耗时柱状对比、大数字滚动、占比环形图、测评打分"
+    },
+    {
+      "id": "editorial_story",
+      "nameZh": "04 · 观点金句 & 互动叙事",
+      "description": "用于干货划重点、名人金句、AI 对话气泡、消息瀑布流、投票拷问"
+    },
+    {
+      "id": "code_device",
+      "nameZh": "05 · 代码终端 & 真机演示",
+      "description": "用于命令行执行、Git Diff 对比、代码实时生成视频、Mac/iPhone 真机展示"
+    },
+    {
+      "id": "summary_cta",
+      "nameZh": "06 · 架构汇总 & 结尾收口",
+      "description": "用于便当盒全局概览、剪辑时间轴、公式汇总、三步互动清单"
+    }
+  ],
+  "components": [
+    {
+      "id": "ViralSplitOpener",
+      "nameZh": "杂志感大字分屏开场",
+      "category": "hook_hero",
+      "whenToUse": ["前3秒钩子", "开场提问", "悬念抛砖", "为什么"],
+      "supportedAspects": ["3:4", "9:16", "4:3", "16:9"],
+      "recommendedPipModes": ["split-bottom", "full"],
+      "exampleProps": { "title": "一句话 AI 剪辑", "subtitle": "3 秒现场变给你看", "bubbles": ["怎么做到的？", "太丝滑了吧"] }
+    },
+    {
+      "id": "PainStrikeCard",
+      "nameZh": "痛点划除反转卡（4 变体）",
+      "category": "hook_hero",
+      "whenToUse": ["痛点", "踩坑", "以前的做法不行", "反转", "辟谣"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "variant": "strike", "painText": "传统手动调关键帧耗时 2 天", "solutionText": "JSON 引擎几句话直接渲染", "strikeFrame": 35 }
+    },
+    {
+      "id": "UglyPPTCrashMockup",
+      "nameZh": "老式 PPT 吐槽警示卡",
+      "category": "hook_hero",
+      "whenToUse": ["像PPT一样", "廉价感", "丑", "直出翻车"],
+      "supportedAspects": ["3:4", "9:16", "4:3", "16:9"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "title": "AI 直出视频 = 廉价 PPT？", "warningText": "缺少审美约束与组件体系" }
+    },
+    {
+      "id": "CyberHudOverlay",
+      "nameZh": "双层赛博全息 HUD（v1.5）",
+      "category": "hook_hero",
+      "whenToUse": ["暗黑科技风", "赛博", "扫描线", "数据面板", "雷达"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["center-stage", "director-cam-right", "hidden"],
+      "exampleProps": { "title": "暗黑赛博 HUD", "subtitle": "双环雷达 + 实时频谱 + 激光扫描", "metricValue": "96.4%" }
+    },
+    {
+      "id": "PixelAdventureStage",
+      "nameZh": "8-bit 像素游戏冒险舞台（v1.5）",
+      "category": "hook_hero",
+      "whenToUse": ["复古像素", "像素游戏", "经验条", "升级", "0到100", "小游戏"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["center-stage", "director-cam-right", "hidden"],
+      "exampleProps": { "stageBadge": "★ STAGE 02 · 8-BIT 像素模式", "leftValue": "AI 导演", "rightValue": "33+ 组件", "fillFrames": 75 }
+    },
+    {
+      "id": "Orbit3DMatrix",
+      "nameZh": "真 3D 透视环绕矩阵（v1.5）",
+      "category": "hook_hero",
+      "whenToUse": ["3D环绕", "三维空间", "围绕旋转", "组件全景", "大招展示"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["center-stage", "hidden"],
+      "exampleProps": { "centerTitle": "33+ 组件 3D 环绕", "centerSubtitle": "针孔透视 · 前后遮挡" }
+    },
+    {
+      "id": "CompareVersusCards",
+      "nameZh": "左右方案 PK 对比卡",
+      "category": "compare_process",
+      "whenToUse": ["对比", "PK", "传统vs现代", "以前和现在", "差距"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "leftTitle": "传统手动剪辑", "leftItems": ["逐帧K动画", "耗时 1~2 天"], "rightTitle": "AI JSON 引擎", "rightItems": ["一句话出片", "换肤只需改参数"] }
+    },
+    {
+      "id": "FlowchartPipeline",
+      "nameZh": "多节点水平流程管道",
+      "category": "compare_process",
+      "whenToUse": ["工作流", "流水线", "三步走", "端到端", "链路"],
+      "supportedAspects": ["16:9", "4:3", "3:4"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "steps": [{ "label": "导入 SRT" }, { "label": "AI 填 JSON" }, { "label": "渲染成片" }] }
+    },
+    {
+      "id": "StepDeckGrid",
+      "nameZh": "多步渐进亮起网格",
+      "category": "compare_process",
+      "whenToUse": ["拆成N个步骤", "六步法", "循序渐进", "方法论清单"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "steps": [{ "title": "拆镜", "desc": "按情绪定节奏" }, { "title": "选组件", "desc": "按分类精准匹配" }, { "title": "质检", "desc": "BT.709 导出" }] }
+    },
+    {
+      "id": "MatrixQuadrant2x2",
+      "nameZh": "2×2 四象限法则图",
+      "category": "compare_process",
+      "whenToUse": ["四象限", "两个维度", "矩阵分析", "取舍"],
+      "supportedAspects": ["16:9", "4:3", "3:4"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "xAxis": "制作速度", "yAxis": "画面审美", "highlight": "AI 导演体系" }
+    },
+    {
+      "id": "TimelineMilestone",
+      "nameZh": "里程碑纵向时间轴",
+      "category": "compare_process",
+      "whenToUse": ["发展历程", "版本迭代", "时间线", "阶段演进"],
+      "supportedAspects": ["3:4", "9:16", "4:3", "16:9"],
+      "recommendedPipModes": ["director-cam-left", "hidden"],
+      "exampleProps": { "milestones": [{ "tag": "v1.0", "title": "12 个基础组件" }, { "tag": "v1.5", "title": "33 组件 + 6 类 AI 索引" }] }
+    },
+    {
+      "id": "DirectorClapperboardFlip",
+      "nameZh": "电影打板 180° 3D 翻页",
+      "category": "compare_process",
+      "whenToUse": ["把AI培养成导演", "思维转变", "认知升级", "转折点"],
+      "supportedAspects": ["3:4", "9:16", "4:3", "16:9"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "beforeLabel": "随便对话直出", "afterLabel": "专业影视导演模式" }
+    },
+    {
+      "id": "AnimatedLineChart",
+      "nameZh": "动态折线增长图",
+      "category": "data_metrics",
+      "whenToUse": ["增长趋势", "播放量飙升", "曲线", "效率提升"],
+      "supportedAspects": ["16:9", "4:3", "3:4"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "title": "内容曝光增长趋势", "points": [12, 24, 38, 52, 86, 118] }
+    },
+    {
+      "id": "BarRaceCompare",
+      "nameZh": "动态横向柱状对比图",
+      "category": "data_metrics",
+      "whenToUse": ["耗时对比", "性能跑分", "排行榜", "快几倍"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "title": "剪辑一条视频耗时对比", "bars": [{ "label": "纯手动", "value": 180 }, { "label": "JSON 引擎", "value": 7 }] }
+    },
+    {
+      "id": "KpiCounterRoll",
+      "nameZh": "核心指标数字滚动大卡",
+      "category": "data_metrics",
+      "whenToUse": ["几个关键数字", "提效15倍", "核心战绩", "KPI"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "items": [{ "label": "效率提升", "value": "15×" }, { "label": "组件数量", "value": "33+" }, { "label": "抖动帧数", "value": "0" }] }
+    },
+    {
+      "id": "DonutShareChart",
+      "nameZh": "SVG 动态环形占比图",
+      "category": "data_metrics",
+      "whenToUse": ["占比", "时间分配", "构成比例", "百分比"],
+      "supportedAspects": ["16:9", "4:3", "3:4"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "title": "制作耗时占比", "segments": [{ "label": "策划拆镜", "value": 50 }, { "label": "组件渲染", "value": 30 }, { "label": "质检导出", "value": 20 }] }
+    },
+    {
+      "id": "StorageProgressCard",
+      "nameZh": "多轨进度扩容仪表",
+      "category": "data_metrics",
+      "whenToUse": ["扩容", "升级", "进度条", "多项指标同步提升"],
+      "supportedAspects": ["16:9", "4:3", "3:4"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "title": "系统能力同步升级", "items": [{ "label": "组件覆盖", "percent": 95 }, { "label": "自动化率", "percent": 90 }] }
+    },
+    {
+      "id": "ScorecardRating",
+      "nameZh": "多维度百分制测评打分卡",
+      "category": "data_metrics",
+      "whenToUse": ["实测评分", "打分", "测评维度", "综合得分"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "title": "实测评分", "totalScore": 94, "metrics": [{ "label": "成片稳定性", "score": 96 }, { "label": "视觉丰富度", "score": 92 }] }
+    },
+    {
+      "id": "ParagraphHighlightCard",
+      "nameZh": "长文段落荧光笔划重点",
+      "category": "editorial_story",
+      "whenToUse": ["核心结论", "底层逻辑", "划重点", "干货总结"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "text": "真正拉开 70 分与 100 分差距的，不是堆特效，而是清晰的组件分类与导演约束。", "highlight": "清晰的组件分类与导演约束" }
+    },
+    {
+      "id": "QuoteSpotlightCard",
+      "nameZh": "名人金句 / 书摘聚光卡",
+      "category": "editorial_story",
+      "whenToUse": ["金句", "观点升华", "一句话总结", "书摘"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["top-portrait", "hidden"],
+      "exampleProps": { "quote": "别把 AI 当切图仔，要按产品与导演的工程思维给它建立清晰约束。", "author": "AI 剪辑设计笔记" }
+    },
+    {
+      "id": "ChatAIFlowCard",
+      "nameZh": "AI 对话气泡流",
+      "category": "editorial_story",
+      "whenToUse": ["和AI对话", "发一句指令", "提示词示例", "问答"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "messages": [{ "role": "user", "text": "帮我切成暗黑科技风" }, { "role": "ai", "text": "已切换 CyberHudOverlay 并锁定 BT.709 导出" }] }
+    },
+    {
+      "id": "NotificationCascadeStack",
+      "nameZh": "推送消息瀑布流",
+      "category": "editorial_story",
+      "whenToUse": ["评论区都在问", "消息刷屏", "高频问题", "粉丝反馈"],
+      "supportedAspects": ["3:4", "9:16", "4:3"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "items": [{ "user": "同学A", "text": "这动效是用什么做的？" }, { "user": "同学B", "text": "求工作流拆解！" }] }
+    },
+    {
+      "id": "PollQuestionCard",
+      "nameZh": "A vs B 投票互动拷问卡",
+      "category": "editorial_story",
+      "whenToUse": ["你更倾向哪种", "投票", "评论区聊聊", "互动问题"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "question": "你更喜欢哪种剪辑方式？", "optionA": "AI JSON 驱动", "percentA": 78, "optionB": "纯手动拉关键帧", "percentB": 22 }
+    },
+    {
+      "id": "PixelRpgDialog",
+      "nameZh": "像素复古 RPG 对话框",
+      "category": "editorial_story",
+      "whenToUse": ["解锁新技能", "游戏对话框", "趣味提示", "彩蛋"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "speaker": "AI 导演", "text": "恭喜解锁 33 个分类组件，支持 JSON 一键驱动！" }
+    },
+    {
+      "id": "TerminalRunCard",
+      "nameZh": "极客终端逐行运行卡",
+      "category": "code_device",
+      "whenToUse": ["敲命令", "终端运行", "CLI", "脚本渲染"],
+      "supportedAspects": ["16:9", "4:3", "3:4"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "lines": ["$ python scripts/validate_plan.py", "[PASS] 0 errors", "$ npx remotion render"] }
+    },
+    {
+      "id": "CodeDiffViewer",
+      "nameZh": "红绿代码 Diff 对比窗",
+      "category": "code_device",
+      "whenToUse": ["改一行代码", "配置对比", "换肤切换", "Git Diff"],
+      "supportedAspects": ["16:9", "4:3", "3:4"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "fileName": "storyboard.json", "removed": ["\"palette\": \"indigo-coral\""], "added": ["\"palette\": \"emerald-amber\""] }
+    },
+    {
+      "id": "LiveCodeToVideoSplit",
+      "nameZh": "代码敲击实时变视频分屏",
+      "category": "code_device",
+      "whenToUse": ["写代码直接渲染", "代码变画面", "实时编译预览"],
+      "supportedAspects": ["3:4", "9:16", "4:3", "16:9"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "title": "代码驱动实时成片", "code": "composeTheme('ai-cyber', 'emerald-amber', '3:4')" }
+    },
+    {
+      "id": "MacStudioFrame",
+      "nameZh": "Mac 显示器真机展示框",
+      "category": "code_device",
+      "whenToUse": ["展示网页", "桌面软件", "产品界面", "后台大屏"],
+      "supportedAspects": ["16:9", "4:3", "3:4"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "title": "系统实景演示区", "subtitle": "支持嵌入高清截图或录屏" }
+    },
+    {
+      "id": "PhoneMockupShowcase",
+      "nameZh": "iPhone 灵动岛真机壳",
+      "category": "code_device",
+      "whenToUse": ["手机App", "小程序", "移动端界面", "随时随地打开"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["director-cam-left", "hidden"],
+      "exampleProps": { "title": "移动端沉浸交互", "bullets": ["竖屏原生适配", "随时打开即用"] }
+    },
+    {
+      "id": "BentoFocusGrid",
+      "nameZh": "非对称便当盒聚光网格",
+      "category": "summary_cta",
+      "whenToUse": ["三大亮点", "功能盘点", "模块化架构", "全家桶"],
+      "supportedAspects": ["16:9", "4:3", "3:4"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "mainTitle": "33+ 零抖动组件", "sideItems": ["6 大语义分类", "JSON 一键驱动"] }
+    },
+    {
+      "id": "NleTimelineCard",
+      "nameZh": "暗黑多轨剪辑时间轴",
+      "category": "summary_cta",
+      "whenToUse": ["剪辑时间轴", "多轨协同", "音画对齐", "自动化剪辑"],
+      "supportedAspects": ["16:9", "4:3", "3:4"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "title": "AI 多轨自动剪辑时间轴", "tracks": ["人像轨", "动效组件轨", "字幕与卡点音效轨"] }
+    },
+    {
+      "id": "FormulaSynthesisBar",
+      "nameZh": "核心公式汇总条（A + B = C）",
+      "category": "summary_cta",
+      "whenToUse": ["公式总结", "A加B等于C", "核心心法", "组合拳"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["top-portrait", "director-cam-right"],
+      "exampleProps": { "left": "AI 剪辑", "right": "Remotion 组件", "result": "高审美动效成片" }
+    },
+    {
+      "id": "ActionChecklistCTA",
+      "nameZh": "三步站内互动打卡卡",
+      "category": "summary_cta",
+      "whenToUse": ["结尾总结", "三步上手", "评论区互动", "行动清单"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["top-portrait", "director-cam-right"],
+      "exampleProps": { "title": "评论区回复关键词交流", "steps": ["收藏本期架构图", "评论区聊聊你的剪辑痛点", "关注看下期实战拆解"] }
+    }
+  ]
+}

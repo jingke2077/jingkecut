@@ -19,6 +19,7 @@ import {
   ChatAIFlowCard,
   CodeDiffViewer,
   CompareVersusCards,
+  CyberHudOverlay,
   DirectorClapperboardFlip,
   DonutShareChart,
   FlowchartPipeline,
@@ -29,9 +30,11 @@ import {
   MatrixQuadrant2x2,
   NleTimelineCard,
   NotificationCascadeStack,
+  Orbit3DMatrix,
   PainStrikeCard,
   ParagraphHighlightCard,
   PhoneMockupShowcase,
+  PixelAdventureStage,
   PixelRpgDialog,
   PollQuestionCard,
   QuoteSpotlightCard,
@@ -80,26 +83,41 @@ const COMPONENT_MAP: Record<string, React.FC<any>> = {
   PollQuestionCard,
   CodeDiffViewer,
   PixelRpgDialog,
+  CyberHudOverlay,
+  PixelAdventureStage,
+  Orbit3DMatrix,
 };
 
 function getPipRect(mode: PipMode, w: number, h: number) {
   const isVert = h > w;
   const pipSize = isVert ? 216 : 210;
   const pipTop = isVert ? h - 432 : h - 340;
+  const camW = isVert ? 236 : 230;
+  const camH = isVert ? 310 : 290;
+  const camTop = isVert ? h - 508 : h - 380;
   switch (mode) {
     case 'full':
-      return { left: 0, top: 0, width: w, height: h, radius: 0, isCircle: false, opacity: 1 };
+      return { left: 0, top: 0, width: w, height: h, radius: 0, isCircle: false, isCam: false, opacity: 1 };
     case 'split-bottom':
-      return { left: 0, top: Math.round(h * 0.36), width: w, height: Math.round(h * 0.64), radius: 32, isCircle: false, opacity: 1 };
+      return { left: 0, top: Math.round(h * 0.36), width: w, height: Math.round(h * 0.64), radius: 32, isCircle: false, isCam: false, opacity: 1 };
     case 'top-portrait':
-      return { left: 52, top: 64, width: w - 104, height: Math.round(h * 0.45), radius: 28, isCircle: false, opacity: 1 };
+      return { left: 52, top: 64, width: w - 104, height: Math.round(h * 0.45), radius: 28, isCircle: false, isCam: false, opacity: 1 };
+    case 'center-stage': {
+      const cw = isVert ? 440 : 380;
+      const ch = isVert ? 560 : 480;
+      return { left: Math.round((w - cw) / 2), top: Math.round((h - ch) / 2), width: cw, height: ch, radius: 26, isCircle: false, isCam: false, opacity: 1 };
+    }
+    case 'director-cam-right':
+      return { left: w - camW - 48, top: camTop, width: camW, height: camH, radius: 24, isCircle: false, isCam: true, opacity: 1 };
+    case 'director-cam-left':
+      return { left: 48, top: camTop, width: camW, height: camH, radius: 24, isCircle: false, isCam: true, opacity: 1 };
     case 'circle-left':
-      return { left: 56, top: pipTop, width: pipSize, height: pipSize, radius: pipSize / 2, isCircle: true, opacity: 1 };
+      return { left: 56, top: pipTop, width: pipSize, height: pipSize, radius: pipSize / 2, isCircle: true, isCam: false, opacity: 1 };
     case 'circle-right':
-      return { left: w - pipSize - 56, top: pipTop, width: pipSize, height: pipSize, radius: pipSize / 2, isCircle: true, opacity: 1 };
+      return { left: w - pipSize - 56, top: pipTop, width: pipSize, height: pipSize, radius: pipSize / 2, isCircle: true, isCam: false, opacity: 1 };
     case 'hidden':
     default:
-      return { left: w - pipSize - 56, top: pipTop, width: pipSize, height: pipSize, radius: pipSize / 2, isCircle: true, opacity: 0 };
+      return { left: w - camW - 48, top: camTop, width: camW, height: camH, radius: 24, isCircle: false, isCam: true, opacity: 0 };
   }
 }
 
@@ -135,6 +153,7 @@ const AutoSpeakerPiP: React.FC<{
   const radius = Math.round(fromR.radius + (toR.radius - fromR.radius) * t);
   const opacity = fromR.opacity + (toR.opacity - fromR.opacity) * t;
   const isCircle = toR.isCircle && t > 0.35;
+  const isCam = toR.isCam && t > 0.35;
 
   if (opacity <= 0.01) return null;
 
@@ -149,10 +168,16 @@ const AutoSpeakerPiP: React.FC<{
         borderRadius: radius,
         overflow: 'hidden',
         opacity,
-        zIndex: isCircle ? 60 : 12,
-        border: isCircle ? '5px solid #FFFFFF' : curShot.pipMode === 'full' ? 'none' : '4px solid #FFFFFF',
-        boxShadow: isCircle
-          ? `0 0 0 3px ${primaryColor}, 0 18px 40px rgba(18,20,32,0.28)`
+        zIndex: isCircle || isCam ? 60 : curShot.pipMode === 'center-stage' ? 40 : 12,
+        border: isCircle
+          ? '5px solid #FFFFFF'
+          : isCam
+          ? `3px solid ${primaryColor}`
+          : curShot.pipMode === 'full'
+          ? 'none'
+          : '4px solid #FFFFFF',
+        boxShadow: isCircle || isCam
+          ? `0 0 0 3px ${primaryColor}88, 0 18px 40px rgba(18,20,32,0.34)`
           : '0 18px 44px rgba(18,20,32,0.22)',
         backgroundColor: '#121420',
       }}
@@ -164,11 +189,30 @@ const AutoSpeakerPiP: React.FC<{
           width: '100%',
           height: '100%',
           objectFit: 'cover',
-          objectPosition: isCircle ? 'center 44%' : 'center 46%',
+          objectPosition: isCircle ? 'center 44%' : 'center 45%',
           transform: isCircle ? 'scale(1.16)' : 'none',
           transformOrigin: 'center 45%',
         }}
       />
+      {isCam && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 10,
+            left: 10,
+            padding: '3px 10px',
+            borderRadius: 6,
+            backgroundColor: 'rgba(8,14,26,0.84)',
+            border: `1px solid ${primaryColor}`,
+            color: primaryColor,
+            fontFamily: 'Consolas, monospace',
+            fontSize: 13,
+            fontWeight: 900,
+          }}
+        >
+          ● CAM-01
+        </div>
+      )}
     </div>
   );
 };
