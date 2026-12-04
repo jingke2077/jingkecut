@@ -114,7 +114,11 @@ export const ViralSplitOpener: React.FC<{
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: 14, flexWrap: 'wrap', marginTop: 16 }}>
             {reactionPills.map((pill, i) => {
-              const p = useSettledSpring(splitFrame + 14 + i * 14, 20, 16, 170);
+              const st = splitFrame + 14 + i * 14;
+              const p = interpolate(frame, [st, st + 14], [0, 1], {
+                extrapolateLeft: 'clamp',
+                extrapolateRight: 'clamp',
+              });
               return (
                 <div
                   key={pill}
@@ -186,7 +190,11 @@ export const NotificationCascadeStack: React.FC<{
       </div>
 
       {items.map((it, idx) => {
-        const p = useSettledSpring(10 + idx * 20, 22, 16, 170);
+        const st = 10 + idx * 20;
+        const p = interpolate(frame, [st, st + 14], [0, 1], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        });
         return (
           <div
             key={idx}
