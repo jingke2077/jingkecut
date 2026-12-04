@@ -4,7 +4,7 @@
   "backdropModes": {
     "solid": "主题纯色/网格工作台背景（适合纯信息流、暗黑赛博、像素风等强风格世界观）",
     "aroll-bokeh": "A-roll 实拍景深融底（底层真人不断流，B-roll 时按 bokehBlurPx 丝滑虚化，A-roll 时回焦清晰，彻底消除 PPT 切页感）",
-    "aroll-clear": "单镜覆写：保持底层实拍 0px 锐利清晰，适合纯 A-roll 呼吸或肩侧直叠 glass-overlay 气泡"
+    "aroll-clear": "单镜覆写：保持底层实拍 0px 锐利清晰，适合纯 A-roll 口播呼吸（可配合 component: None）"
   },
   "transitions": {
     "bokeh-float": "景深浮出：前镜微缩淡出 + 后镜浮上（最适合口播 ⇄ 悬浮卡片）",
