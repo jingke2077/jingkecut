@@ -17,7 +17,20 @@ export type ComponentName =
   | 'TerminalRunCard'
   | 'BentoFocusGrid'
   | 'ParagraphHighlightCard'
-  | 'ChatAIFlowCard';
+  | 'ChatAIFlowCard'
+  | 'AnimatedLineChart'
+  | 'BarRaceCompare'
+  | 'KpiCounterRoll'
+  | 'DonutShareChart'
+  | 'MacStudioFrame'
+  | 'PhoneMockupShowcase'
+  | 'MatrixQuadrant2x2'
+  | 'TimelineMilestone'
+  | 'QuoteSpotlightCard'
+  | 'ScorecardRating'
+  | 'PollQuestionCard'
+  | 'CodeDiffViewer'
+  | 'PixelRpgDialog';
 
 export type PipMode =
   | 'full'

@@ -4,7 +4,10 @@ import json
 import re
 import sys
 
-VALID_STYLES = {"25d-product", "flat-editorial", "cartoon-playful", "ai-cyber"}
+VALID_STYLES = {
+    "25d-product", "flat-editorial", "cartoon-playful", "ai-cyber",
+    "pixel-retro", "notion-paper", "apple-keynote", "glass-os",
+}
 VALID_PALETTES = {
     "indigo-coral", "crimson-gold", "klein-red", "emerald-amber",
     "mango-sky", "cyber-cyan", "amber-obsidian", "rose-violet",
@@ -18,6 +21,10 @@ VALID_COMPONENTS = {
     "StorageProgressCard", "NleTimelineCard", "FormulaSynthesisBar",
     "ActionChecklistCTA", "TerminalRunCard", "BentoFocusGrid",
     "ParagraphHighlightCard", "ChatAIFlowCard",
+    "AnimatedLineChart", "BarRaceCompare", "KpiCounterRoll", "DonutShareChart",
+    "MacStudioFrame", "PhoneMockupShowcase",
+    "MatrixQuadrant2x2", "TimelineMilestone", "QuoteSpotlightCard",
+    "ScorecardRating", "PollQuestionCard", "CodeDiffViewer", "PixelRpgDialog",
 }
 URL_RE = re.compile(r"https?://|[a-z0-9\-]+\.(cn|com|io|org|net)/?", re.I)
 

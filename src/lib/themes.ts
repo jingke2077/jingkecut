@@ -1,6 +1,14 @@
 import React from 'react';
 
-export type StylePresetId = '25d-product' | 'flat-editorial' | 'cartoon-playful' | 'ai-cyber';
+export type StylePresetId =
+  | '25d-product'
+  | 'flat-editorial'
+  | 'cartoon-playful'
+  | 'ai-cyber'
+  | 'pixel-retro'
+  | 'notion-paper'
+  | 'apple-keynote'
+  | 'glass-os';
 export type AspectPresetId = '4:3' | '16:9' | '3:4' | '9:16';
 export type ColorPaletteId =
   | 'indigo-coral'
@@ -352,6 +360,102 @@ export const THEMES: Record<StylePresetId, StylePreset> = {
     captionBg: 'rgba(18,22,37,0.92)',
     captionColor: '#F8FAFC',
     captionBorder: '1px solid rgba(6,182,212,0.40)',
+  },
+  'pixel-retro': {
+    id: 'pixel-retro',
+    name: '#05 · 像素复古风',
+    tagline: '8-bit 硬像素阶梯边 + 0圆角硬投影 + 游戏对话框感',
+    bestFor: '独立开发日记、工具测评、打怪升级成长故事、趣味科普',
+    defaultPalette: 'emerald-amber',
+    isDarkDefault: true,
+    bg: '#131624',
+    bgPattern: 'linear-gradient(to right, rgba(255,255,255,0.04) 2px, transparent 2px), linear-gradient(to bottom, rgba(255,255,255,0.04) 2px, transparent 2px)',
+    surface: '#1E2338',
+    ink: '#F8FAFC',
+    sub: '#A3B1CC',
+    accent: '#10B981',
+    secondary: '#F59E0B',
+    danger: '#EF4444',
+    cardBorder: '4px solid #F8FAFC',
+    cardBottomBorder: '6px solid #F59E0B',
+    cardShadow: '8px 8px 0px #090B12',
+    cardRadius: 0,
+    use3DTilt: false,
+    captionBg: '#090B12',
+    captionColor: '#FDE047',
+    captionBorder: '3px solid #F8FAFC',
+  },
+  'notion-paper': {
+    id: 'notion-paper',
+    name: '#06 · 纸感手账笔记风',
+    tagline: '温润再生纸底 + 细腻虚线框 + 荧光笔划重点',
+    bestFor: '小红书干货笔记、英语学习、读书拆解、效率复盘',
+    defaultPalette: 'amber-obsidian',
+    isDarkDefault: false,
+    bg: '#FBF8F1',
+    bgPattern: 'radial-gradient(rgba(120,113,108,0.12) 1px, transparent 1px)',
+    surface: '#FFFFFF',
+    ink: '#292524',
+    sub: '#78716C',
+    accent: '#D97706',
+    secondary: '#0D9488',
+    danger: '#DC2626',
+    cardBorder: '1.5px solid #E7E5E4',
+    cardBottomBorder: '4px solid #D6D3D1',
+    cardShadow: '0 6px 20px rgba(41,37,36,0.06)',
+    cardRadius: 14,
+    use3DTilt: false,
+    captionBg: '#292524',
+    captionColor: '#FBF8F1',
+    captionBorder: '1px solid #D97706',
+  },
+  'apple-keynote': {
+    id: 'apple-keynote',
+    name: '#07 · 苹果发布会极简风',
+    tagline: '纯黑大留白 + 柔和霓虹光晕 + 超大单句数字冲击',
+    bestFor: '产品发布会、年度复盘、商业洞察、重磅数据揭晓',
+    defaultPalette: 'rose-violet',
+    isDarkDefault: true,
+    bg: '#000000',
+    bgPattern: 'radial-gradient(circle at 50% 0%, rgba(124,58,237,0.18), transparent 60%)',
+    surface: '#111114',
+    ink: '#FFFFFF',
+    sub: '#A1A1AA',
+    accent: '#7C3AED',
+    secondary: '#E11D48',
+    danger: '#F43F5E',
+    cardBorder: '1px solid rgba(255,255,255,0.14)',
+    cardBottomBorder: '1px solid rgba(255,255,255,0.18)',
+    cardShadow: '0 24px 64px rgba(0,0,0,0.75)',
+    cardRadius: 24,
+    use3DTilt: false,
+    captionBg: 'rgba(24,24,27,0.92)',
+    captionColor: '#FFFFFF',
+    captionBorder: '1px solid rgba(255,255,255,0.14)',
+  },
+  'glass-os': {
+    id: 'glass-os',
+    name: '#08 · 毛玻璃拟态 OS 风',
+    tagline: '半透明柔雾层叠 + 灵动岛光边 + macOS/VisionOS 质感',
+    bestFor: '软件推介、AI 工作流演示、效率工具盘点、SaaS 介绍',
+    defaultPalette: 'indigo-coral',
+    isDarkDefault: false,
+    bg: '#EEF2FF',
+    bgPattern: 'radial-gradient(circle at 15% 15%, rgba(79,70,229,0.16), transparent 42%), radial-gradient(circle at 85% 85%, rgba(249,115,22,0.14), transparent 42%)',
+    surface: 'rgba(255,255,255,0.82)',
+    ink: '#0F172A',
+    sub: '#475569',
+    accent: '#4F46E5',
+    secondary: '#F97316',
+    danger: '#E11D48',
+    cardBorder: '1.5px solid rgba(255,255,255,0.88)',
+    cardBottomBorder: '2px solid rgba(79,70,229,0.20)',
+    cardShadow: '0 18px 42px rgba(15,23,42,0.10)',
+    cardRadius: 22,
+    use3DTilt: false,
+    captionBg: 'rgba(15,23,42,0.86)',
+    captionColor: '#FFFFFF',
+    captionBorder: '1px solid rgba(255,255,255,0.22)',
   },
 };
 

@@ -24,3 +24,25 @@ export {
   UglyPPTCrashMockup,
   DirectorClapperboardFlip,
 } from './vertical-blocks';
+
+export {
+  AnimatedLineChart,
+  BarRaceCompare,
+  KpiCounterRoll,
+  DonutShareChart,
+} from './data-blocks';
+
+export {
+  MacStudioFrame,
+  PhoneMockupShowcase,
+} from './device-blocks';
+
+export {
+  MatrixQuadrant2x2,
+  TimelineMilestone,
+  QuoteSpotlightCard,
+  ScorecardRating,
+  PollQuestionCard,
+  CodeDiffViewer,
+  PixelRpgDialog,
+} from './editorial-blocks';

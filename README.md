@@ -4,7 +4,7 @@
 
 **零抖动、可热换肤的 Remotion AI 口播动效组件库与主题引擎**
 
-4 套视觉风格骨架 × 8 套热插拔主色组 × 4 种标准画幅 × **17 个**零抖动组件 × **JSON 驱动一键渲染引擎（`v1.2` 新增）**
+**8 套**视觉风格骨架 × **8 套**热插拔主色组 × **4 种**标准画幅 × **30 个**零抖动组件 × **JSON 驱动一键渲染引擎（`v1.3`）**
 
 [![Live Demo](https://img.shields.io/badge/🌐_在线预览与调参台-jingkestudy.cn-4F46E5?style=for-the-badge)](https://jingkestudy.cn)
 [![JUKU English](https://img.shields.io/badge/📘_作者自研-句趣英语系统-F97316?style=for-the-badge)](https://english.jingkestudy.cn)
@@ -48,9 +48,12 @@
 | 渐变主按钮 + 随口播逐条打勾 | 传统 vs 新方案高反差对决 | 命令与状态逐行打印 · AI 科技风 |
 
 <details>
-<summary><b>📦 点击展开查看全部 17 个开源组件与 8 个 CC0 音效清单</b></summary>
+<summary><b>📦 点击展开查看全部 30 个开源组件、8 套风格与 8 个 CC0 音效清单</b></summary>
 
-1. `PainStrikeCard` — 痛点反转卡（内置 `strike` / `flip3d` / `stamp` / `slide-curtain` 4 种变体）
+**8 套视觉风格骨架（`src/lib/themes.ts`）**：`25d-product`、`flat-editorial`、`cartoon-playful`、`ai-cyber`、**`pixel-retro`（像素复古）**、**`notion-paper`（纸感手账）**、**`apple-keynote`（苹果发布会）**、**`glass-os`（毛玻璃 OS）**。
+
+**30 个即插即用组件（全部接入 JSON 驱动引擎）**：
+1. `PainStrikeCard` — 痛点反转卡（4 种变体：`strike` / `flip3d` / `stamp` / `slide-curtain`）
 2. `StorageProgressCard` — 多轨容量/指标扩容进度仪
 3. `StepDeckGrid` — 2×3 多步渐进亮起网格 + 顶部联动进度条
 4. `NleTimelineCard` — 暗黑多轨剪辑/自动化时间轴
@@ -62,11 +65,24 @@
 10. `BentoFocusGrid` — 非对称便当盒聚光网格
 11. `ParagraphHighlightCard` — 长文/干货段落荧光笔划重点
 12. `ChatAIFlowCard` — AI / 用户对话气泡流
-13. **`ViralSplitOpener`（v1.1 新增）** — 杂志感大字开场 + 动态上下分屏 + 环绕追问气泡
-14. **`NotificationCascadeStack`（v1.1 新增）** — iOS 推送消息瀑布流 + 荧光笔动态划重点
-15. **`LiveCodeToVideoSplit`（v1.1 新增）** — 暗黑 IDE 敲代码 + 激光扫描线实时把线稿渲染成片
-16. **`UglyPPTCrashMockup`（v1.1 新增）** — 老式 PPT 窗口 + 斜向红警示带砸印 + 底部聚光灯悬念
-17. **`DirectorClapperboardFlip`（v1.1 新增）** — 审美对比进度条 → 电影打板 180° 3D 翻页
+13. `ViralSplitOpener` — 杂志感大字开场 + 动态上下分屏 + 环绕追问气泡
+14. `NotificationCascadeStack` — iOS 推送消息瀑布流 + 荧光笔动态划重点
+15. `LiveCodeToVideoSplit` — 暗黑 IDE 敲代码 + 激光扫描线实时成片
+16. `UglyPPTCrashMockup` — 老式 PPT 窗口 + 斜向红警示带 + 聚光灯悬念
+17. `DirectorClapperboardFlip` — 审美对比进度条 → 电影打板 180° 3D 翻页
+18. **`AnimatedLineChart`（v1.3 数据）** — 动态 SVG 折线增长图 + 峰值拐点标注
+19. **`BarRaceCompare`（v1.3 数据）** — 动态横向柱状对比图
+20. **`KpiCounterRoll`（v1.3 数据）** — 核心指标数字滚动大卡 + 趋势箭头
+21. **`DonutShareChart`（v1.3 数据）** — SVG 动态环形占比图 + 图例
+22. **`MacStudioFrame`（v1.3 真机）** — 铝合金 Mac 显示器真机外框 + 支架底座
+23. **`PhoneMockupShowcase`（v1.3 真机）** — iPhone 灵动岛竖屏真机壳
+24. **`MatrixQuadrant2x2`（v1.3 逻辑）** — 2×2 四象限法则图
+25. **`TimelineMilestone`（v1.3 逻辑）** — 里程碑纵向时间轴
+26. **`QuoteSpotlightCard`（v1.3 逻辑）** — 名人金句 / 书摘聚光卡
+27. **`ScorecardRating`（v1.3 评测）** — 多维度百分制测评打分卡
+28. **`PollQuestionCard`（v1.3 互动）** — A vs B 投票进度条灵魂拷问卡
+29. **`CodeDiffViewer`（v1.3 极客）** — 红绿代码 Diff 对比窗
+30. **`PixelRpgDialog`（v1.3 像素）** — 像素复古游戏对话框 + 经验值升级条
 
 内置 8 个可商用 CC0 高频交互卡点音效（`docs/sfx/`）：`whoosh`、`whoosh2`、`pop`、`spring`、`impact`、`tick`、`confirm`、`sparkle`。
 
@@ -142,8 +158,9 @@ npm run render:json
 
 - [x] **v1.0**：12 个零抖动核心整镜组件 + 4×8×4 正交主题引擎 + 8 个 CC0 音效 + 在线交互预览站（[jingkestudy.cn](https://jingkestudy.cn)）
 - [x] **v1.1**：新增 5 套实战沉淀的竖屏高质感组件（`ViralSplitOpener`、`NotificationCascadeStack`、`LiveCodeToVideoSplit`、`UglyPPTCrashMockup`、`DirectorClapperboardFlip`），组件总数扩充至 **17 个**
-- [x] **v1.2（当前版本）**：开源 **JSON 驱动全自动渲染引擎**（`JsonStoryboardRenderer` + `validate_plan.py`），零手写 CSS，让 DeepSeek / 豆包 / Cursor 填表即可稳定出片
-- [ ] **v1.3**：新增原创 AI 垫底纯音乐（口播防抢词标准）试听包 + 公开组件扩充至 **22+ 个**
+- [x] **v1.2**：开源 **JSON 驱动全自动渲染引擎**（`JsonStoryboardRenderer` + `validate_plan.py`），零手写 CSS，让 DeepSeek / 豆包 / Cursor 填表即可稳定出片
+- [x] **v1.3（当前版本）**：扩充至 **30 个开源组件 × 8 套视觉风格**（新增折线图/柱状图/KPI/环形图、Mac 显示器与 iPhone 真机壳、四象限/时间轴/打分/投票/Diff/像素复古风）
+- [ ] **v1.4**：新增原创 AI 垫底纯音乐（口播防抢词标准）试听包 + `npx create-jingkecut` 脚手架
 - [ ] **v1.3**：提供 `npx create-jingkecut` 一键脚手架与完整示例字幕对轨 Demo
 
 欢迎点右上角 ⭐ **Star** 或 **Watch**，第一时间收到新组件更新通知！
