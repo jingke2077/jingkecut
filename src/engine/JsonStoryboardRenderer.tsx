@@ -2,6 +2,7 @@ import React from 'react';
 import {
   AbsoluteFill,
   Audio,
+  Easing,
   OffthreadVideo,
   Sequence,
   interpolate,
@@ -46,6 +47,10 @@ import {
   TimelineMilestone,
   UglyPPTCrashMockup,
   ViralSplitOpener,
+  FullBleedRulerWipe,
+  SculpturalHeroRelay,
+  BezierDropShockwave,
+  DualUncroppedDraftCritique,
 } from '../components';
 import type { PipMode, ShotBackdropOverride, ShotPlan, TransitionType, VideoPlan } from './schema';
 
@@ -87,6 +92,10 @@ const COMPONENT_MAP: Record<string, React.FC<any>> = {
   CyberHudOverlay,
   PixelAdventureStage,
   Orbit3DMatrix,
+  FullBleedRulerWipe,
+  SculpturalHeroRelay,
+  BezierDropShockwave,
+  DualUncroppedDraftCritique,
 };
 
 function resolveBackdrop(
@@ -122,6 +131,8 @@ function getPipRect(mode: PipMode, w: number, h: number) {
     }
     case 'director-cam-right':
       return { left: w - camW - 48, top: camTop, width: camW, height: camH, radius: 24, isCircle: false, isCam: true, opacity: 1 };
+    case 'director-cam-top-right':
+      return { left: w - camW - 48, top: isVert ? 86 : 56, width: camW, height: camH, radius: 24, isCircle: false, isCam: true, opacity: 1 };
     case 'director-cam-left':
       return { left: 48, top: camTop, width: camW, height: camH, radius: 24, isCircle: false, isCam: true, opacity: 1 };
     case 'circle-left':
@@ -209,14 +220,17 @@ const ArollBokehBackdrop: React.FC<{
         </AbsoluteFill>
       )}
 
-      {/* Solid Theme Canvas Veil (cross-fades cleanly when backdrop='solid') */}
+      {/* Solid Theme Canvas Veil (cross-fades cleanly when backdrop='solid', supports per-shot dark polarity flip!) */}
       {solidOp > 0.005 && (
         <AbsoluteFill
           style={{
             opacity: solidOp,
-            backgroundColor: theme.bg,
-            backgroundImage: `radial-gradient(${theme.accent}1A 1.5px, transparent 1.5px)`,
-            backgroundSize: '30px 30px',
+            backgroundColor: curShot?.tone === 'dark' ? '#0D0E12' : theme.bg,
+            backgroundImage:
+              curShot?.tone === 'dark'
+                ? `radial-gradient(circle at 20% 18%, ${theme.accent}26 0%, transparent 48%), linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)`
+                : `radial-gradient(${theme.accent}1A 1.5px, transparent 1.5px)`,
+            backgroundSize: curShot?.tone === 'dark' ? '100% 100%, 44px 44px, 44px 44px' : '30px 30px',
           }}
         />
       )}
@@ -248,19 +262,23 @@ const AutoSpeakerPiP: React.FC<{
   const shotStartFrame = Math.round(curShot.startSec * fps);
   const local = frame - shotStartFrame;
   const t =
-    curIdx === 0 || effectiveCurMode === effectivePrevMode || local >= 22
+    curIdx === 0 || effectiveCurMode === effectivePrevMode || local >= 16
       ? 1
-      : spring({ frame: Math.max(0, local), fps, config: { damping: 16, stiffness: 165, mass: 0.88 } });
+      : interpolate(Math.max(0, local), [0, 16], [0, 1], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+          easing: Easing.inOut(Easing.cubic),
+        });
 
   const fromR = getPipRect(effectivePrevMode, width, height);
   const toR = getPipRect(effectiveCurMode, width, height);
-  const arc = fromR.isCircle && toR.isCircle && fromR.left !== toR.left ? Math.sin(t * Math.PI) * -42 : 0;
 
-  const left = Math.round(fromR.left + (toR.left - fromR.left) * t);
-  const top = Math.round(fromR.top + (toR.top - fromR.top) * t + arc);
-  const w = Math.round(fromR.width + (toR.width - fromR.width) * t);
-  const h = Math.round(fromR.height + (toR.height - fromR.height) * t);
-  const radius = Math.round(fromR.radius + (toR.radius - fromR.radius) * t);
+  // Sub-pixel floating-point interpolation (eliminates staircase jitter & bouncy arc hopping!)
+  const left = +(fromR.left + (toR.left - fromR.left) * t).toFixed(2);
+  const top = +(fromR.top + (toR.top - fromR.top) * t).toFixed(2);
+  const w = +(fromR.width + (toR.width - fromR.width) * t).toFixed(2);
+  const h = +(fromR.height + (toR.height - fromR.height) * t).toFixed(2);
+  const radius = +(fromR.radius + (toR.radius - fromR.radius) * t).toFixed(2);
   const opacity = fromR.opacity + (toR.opacity - fromR.opacity) * t;
   const isCircle = toR.isCircle && t > 0.35;
   const isCam = toR.isCam && t > 0.35;
@@ -280,16 +298,18 @@ const AutoSpeakerPiP: React.FC<{
         opacity,
         zIndex: isCircle || isCam ? 60 : effectiveCurMode === 'center-stage' ? 40 : 12,
         border: isCircle
-          ? '5px solid #FFFFFF'
+          ? '4px solid #FBBF24'
           : isCam
-          ? `3px solid ${primaryColor}`
+          ? '3.5px solid #FFFFFF'
           : effectiveCurMode === 'full'
           ? 'none'
           : '4px solid #FFFFFF',
+        borderBottom: isCam ? `8px solid ${primaryColor}` : undefined,
         boxShadow: isCircle || isCam
-          ? `0 0 0 3px ${primaryColor}88, 0 18px 40px rgba(18,20,32,0.34)`
+          ? '0 22px 48px rgba(13,14,18,0.34), 0 6px 18px rgba(13,14,18,0.18)'
           : '0 18px 44px rgba(18,20,32,0.22)',
-        backgroundColor: '#121420',
+        backgroundColor: '#0D0E12',
+        willChange: 'left, top, width, height, opacity',
       }}
     >
       <OffthreadVideo
@@ -299,8 +319,8 @@ const AutoSpeakerPiP: React.FC<{
           width: '100%',
           height: '100%',
           objectFit: 'cover',
-          objectPosition: isCircle ? 'center 44%' : 'center 45%',
-          transform: isCircle ? 'scale(1.16)' : 'none',
+          objectPosition: isCircle ? 'center 44%' : 'center 46%',
+          transform: isCircle ? 'scale(1.14)' : 'none',
           transformOrigin: 'center 45%',
         }}
       />
@@ -310,17 +330,20 @@ const AutoSpeakerPiP: React.FC<{
             position: 'absolute',
             top: 10,
             left: 10,
-            padding: '3px 10px',
-            borderRadius: 6,
-            backgroundColor: 'rgba(8,14,26,0.84)',
-            border: `1px solid ${primaryColor}`,
-            color: primaryColor,
+            padding: '4px 10px',
+            borderRadius: 999,
+            backgroundColor: 'rgba(13,14,18,0.82)',
+            color: '#FFFFFF',
             fontFamily: 'Consolas, monospace',
-            fontSize: 13,
+            fontSize: 12,
             fontWeight: 900,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 6,
           }}
         >
-          ● CAM-01
+          <span style={{ width: 7, height: 7, borderRadius: '50%', backgroundColor: primaryColor }} />
+          LIVE
         </div>
       )}
     </div>
@@ -446,13 +469,13 @@ const ShotStageWrapper: React.FC<{
                 fontSize: isVert ? 50 : 48,
                 fontWeight: 900,
                 lineHeight: 1.18,
-                color: theme.ink,
+                color: shot.tone === 'dark' ? '#FFFFFF' : theme.ink,
                 letterSpacing: '-0.02em',
               }}
             >
               {shot.heading}
               {shot.highlight && (
-                <span style={{ color: theme.accent, marginLeft: 6 }}>{shot.highlight}</span>
+                <span style={{ color: shot.tone === 'dark' ? '#FBBF24' : theme.accent, marginLeft: 6 }}>{shot.highlight}</span>
               )}
             </div>
           )}
@@ -540,39 +563,85 @@ export const JsonStoryboardRenderer: React.FC<{ plan: VideoPlan }> = ({ plan }) 
         );
       })}
 
-      {/* Safe-Zone Subtitle Bar */}
-      {activeSub && (
-        <div
-          style={{
-            position: 'absolute',
-            bottom: isVert ? 58 : 42,
-            left: 44,
-            right: 44,
-            zIndex: 80,
-            display: 'flex',
-            justifyContent: 'center',
-            pointerEvents: 'none',
-          }}
-        >
+      {/* v2.0 2.5D High-Legibility Subtitle Bar with Optional Emphasis Keyword Highlight */}
+      {activeSub && (() => {
+        const subLocal = Math.max(0, Math.round((sec - activeSub.startSec) * fps));
+        const popP = subLocal >= 10 ? 1 : spring({ frame: subLocal, fps, config: { damping: 14, stiffness: 250, mass: 0.72 } });
+        const emphBg =
+          activeSub.tone === 'gold'
+            ? '#F59E0B'
+            : activeSub.tone === 'emerald'
+            ? '#10B981'
+            : theme.accent;
+        const emphFg = activeSub.tone === 'gold' ? '#0D0E12' : '#FFFFFF';
+        const baseFont = isVert ? 38 : 40;
+        const emphFont = isVert ? 45 : 47;
+        const hasEmph = Boolean(activeSub.emphasis && activeSub.text.includes(activeSub.emphasis));
+        const parts = hasEmph && activeSub.emphasis ? activeSub.text.split(activeSub.emphasis) : [activeSub.text];
+
+        return (
           <div
             style={{
-              maxWidth: theme.aspect.captionMaxWidth,
-              padding: '15px 28px',
-              borderRadius: 18,
-              backgroundColor: 'rgba(18, 20, 32, 0.88)',
-              border: '1.5px solid rgba(255,255,255,0.16)',
-              color: '#FFFFFF',
-              fontSize: isVert ? 33 : 36,
-              fontWeight: 900,
-              lineHeight: 1.38,
-              textAlign: 'center',
-              boxShadow: '0 14px 36px rgba(0, 0, 0, 0.32)',
+              position: 'absolute',
+              bottom: isVert ? 48 : 38,
+              left: 32,
+              right: 32,
+              zIndex: 80,
+              display: 'flex',
+              justifyContent: 'center',
+              opacity: Math.min(1, subLocal / 3),
+              pointerEvents: 'none',
             }}
           >
-            {activeSub.text}
+            <div
+              style={{
+                maxWidth: theme.aspect.captionMaxWidth,
+                padding: '13px 28px',
+                borderRadius: 20,
+                backgroundColor: 'rgba(13, 14, 18, 0.90)',
+                border: '1.5px solid rgba(255,255,255,0.18)',
+                borderBottom: `6px solid ${theme.accent}`,
+                color: '#FFFFFF',
+                fontSize: baseFont,
+                fontWeight: 900,
+                lineHeight: 1.32,
+                textAlign: 'center',
+                boxShadow: '0 18px 42px rgba(0, 0, 0, 0.42)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                justifyContent: 'center',
+                gap: 6,
+              }}
+            >
+              {hasEmph && activeSub.emphasis ? (
+                <>
+                  {parts[0] && <span>{parts[0]}</span>}
+                  <span
+                    style={{
+                      display: 'inline-block',
+                      fontSize: emphFont,
+                      lineHeight: 1.08,
+                      padding: '4px 16px',
+                      borderRadius: 12,
+                      backgroundColor: emphBg,
+                      color: emphFg,
+                      borderBottom: '4px solid rgba(0,0,0,0.28)',
+                      transform: subLocal < 10 ? `scale(${(0.86 + 0.14 * popP).toFixed(3)})` : 'none',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {activeSub.emphasis}
+                  </span>
+                  {parts.slice(1).join(activeSub.emphasis) && <span>{parts.slice(1).join(activeSub.emphasis)}</span>}
+                </>
+              ) : (
+                activeSub.text
+              )}
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </AbsoluteFill>
   );
 };

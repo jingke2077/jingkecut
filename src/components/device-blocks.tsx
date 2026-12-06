@@ -1,14 +1,23 @@
 import React from 'react';
+import { Img, staticFile } from 'remotion';
 import { FONT } from '../lib/primitives';
 import { composeTheme } from '../lib/themes';
 import { ActiveTheme, useSettledSpring } from './episode-blocks';
 
-/** 22 · MacStudioFrame: 铝合金 Mac 显示器真机外框 + 支架底座 + 屏幕内容插槽 */
+/** 22 · MacStudioFrame: 铝合金 Mac 显示器真机外框 + 支架底座 + 支持 JSON 直传截图局部放大聚焦 (v2.0) */
 export const MacStudioFrame: React.FC<{
   windowTitle?: string;
   badgeText?: string;
   screenHeadline?: string;
   screenSub?: string;
+  /** Optional relative path inside public/ (e.g. "media/screen.png") for JSON-driven UI demos */
+  mediaSrc?: string;
+  /** Local focus magnification (default 1.0; use 1.4~1.8 to avoid microscopic full-page ant text!) */
+  zoom?: number;
+  /** Focus anchor X% (0..100, default 50) */
+  focusX?: number;
+  /** Focus anchor Y% (0..100, default 35) */
+  focusY?: number;
   mediaSlot?: React.ReactNode;
   theme?: ActiveTheme;
 }> = ({
@@ -16,10 +25,29 @@ export const MacStudioFrame: React.FC<{
   badgeText = '5K Retina',
   screenHeadline = '你的产品 / 系统实景演示区',
   screenSub = '支持直接嵌入高清滑屏录屏或高清产品截图',
+  mediaSrc,
+  zoom = 1,
+  focusX = 50,
+  focusY = 35,
   mediaSlot,
   theme = composeTheme('25d-product'),
 }) => {
   const p = useSettledSpring(4, 22, 16, 150);
+  const clampedZoom = Math.max(1, Math.min(2.4, zoom));
+  const resolvedMedia = mediaSrc ? (
+    <Img
+      src={mediaSrc.startsWith('http') ? mediaSrc : staticFile(mediaSrc)}
+      style={{
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        objectPosition: `${focusX}% ${focusY}%`,
+        transform: clampedZoom > 1.01 ? `scale(${clampedZoom.toFixed(3)})` : 'none',
+        transformOrigin: `${focusX}% ${focusY}%`,
+      }}
+    />
+  ) : null;
+
   return (
     <div
       style={{
@@ -27,19 +55,20 @@ export const MacStudioFrame: React.FC<{
         flexDirection: 'column',
         alignItems: 'center',
         fontFamily: FONT,
-        transform: p < 1 ? `translate3d(0,${Math.round((1 - p) * 24)}px,0) scale(${(0.95 + 0.05 * p).toFixed(4)})` : 'none',
+        transform: p < 1 ? `translate3d(0,${((1 - p) * 24).toFixed(2)}px,0) scale(${(0.95 + 0.05 * p).toFixed(4)})` : 'none',
       }}
     >
       {/* Aluminum Bezel Display */}
       <div
         style={{
           width: '100%',
-          maxWidth: 820,
+          maxWidth: 860,
           background: '#11131A',
           borderRadius: 24,
           padding: 16,
           border: '4px solid #D1D5DB',
-          boxShadow: '0 26px 60px rgba(15,23,42,0.28)',
+          borderBottom: '10px solid #6B7280',
+          boxShadow: '0 28px 64px rgba(15,23,42,0.32)',
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, padding: '0 6px' }}>
@@ -64,11 +93,11 @@ export const MacStudioFrame: React.FC<{
             alignItems: 'center',
             justifyContent: 'center',
             color: '#FFFFFF',
-            padding: 28,
+            padding: mediaSlot || resolvedMedia ? 0 : 28,
             textAlign: 'center',
           }}
         >
-          {mediaSlot ?? (
+          {mediaSlot ?? resolvedMedia ?? (
             <>
               <div style={{ fontSize: 34, fontWeight: 900 }}>{screenHeadline}</div>
               <div style={{ fontSize: 19, color: '#CBD5E1', marginTop: 10, fontWeight: 700 }}>{screenSub}</div>

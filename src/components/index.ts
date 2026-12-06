@@ -52,3 +52,10 @@ export {
   PixelAdventureStage,
   Orbit3DMatrix,
 } from './showcase-blocks';
+
+export {
+  FullBleedRulerWipe,
+  SculpturalHeroRelay,
+  BezierDropShockwave,
+  DualUncroppedDraftCritique,
+} from './v2-blocks';

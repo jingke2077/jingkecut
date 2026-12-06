@@ -4,9 +4,10 @@
 
 **零抖动、可热换肤的 Remotion AI 口播动效组件库与主题引擎**
 
-**8 套**视觉风格骨架 × **8 套**热插拔主色组 × **4 种**标准画幅 × **33 个（6 大 AI 语义分类）**零抖动组件 × **全参数化 A/B Roll 景深衔接 JSON 引擎（`v1.6`）**
+**8 套**视觉风格骨架 × **8 套**热插拔主色组 × **4 种**标准画幅 × **37 个（6 大 AI 语义分类）**零抖动组件 × **全参数化 A/B Roll 景深衔接 JSON 引擎（`v2.0`）**
 
 [![Live Demo](https://img.shields.io/badge/🌐_在线预览与调参台-jingkestudy.cn-4F46E5?style=for-the-badge)](https://jingkestudy.cn)
+[![Pro Workflow](https://img.shields.io/badge/🚀_Pro_导演工作流与效果展示-jingkestudy.cn/pro.html-DC2626?style=for-the-badge)](https://jingkestudy.cn/pro.html)
 [![JUKU English](https://img.shields.io/badge/📘_作者自研-句趣英语系统-F97316?style=for-the-badge)](https://english.jingkestudy.cn)
 [![Remotion](https://img.shields.io/badge/Remotion-4.x-0B84F3?style=for-the-badge&logo=react&logoColor=white)](https://remotion.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)](LICENSE)
@@ -48,17 +49,17 @@
 | 渐变主按钮 + 随口播逐条打勾 | 传统 vs 新方案高反差对决 | 命令与状态逐行打印 · AI 科技风 |
 
 <details>
-<summary><b>📦 点击展开查看全部 33 个开源组件（按 6 大 AI 语义分类）、8 套风格与 16 个 CC0 音效清单</b></summary>
+<summary><b>📦 点击展开查看全部 37 个开源组件（按 6 大 AI 语义分类）、8 套风格与 16 个 CC0 音效清单</b></summary>
 
-> 🤖 **AI 自动匹配专用注册表**：项目根目录新增 **`registry/components.json`** 与 **`AI_GUIDE.md`**，把全部 33 个组件按视频叙事意图拆分为 **6 大语义分类**（附 `whenToUse` 口播触发词、`supportedAspects` 适配画幅与 `exampleProps`），让 DeepSeek / Cursor / Claude / Trae 两步精准命中组件！
+> 🤖 **AI 自动匹配专用注册表**：项目根目录 **`registry/components.json`** 与 **`AI_GUIDE.md`**，把全部 37 个组件按视频叙事意图拆分为 **6 大语义分类**（附 `whenToUse` 口播触发词、`supportedAspects` 适配画幅与 `exampleProps`），让 DeepSeek / Cursor / Claude / Trae 两步精准命中组件！
 
 **8 套视觉风格骨架（`src/lib/themes.ts`）**：`25d-product`、`flat-editorial`、`cartoon-playful`、`ai-cyber`、`pixel-retro`（像素复古）、`notion-paper`（纸感手账）、`apple-keynote`（苹果发布会）、`glass-os`（毛玻璃 OS）。
 
-**9 种灵动出镜模式（`pipMode`，告别呆板圆形横移）**：`full` · `split-bottom` · `top-portrait` · **`center-stage`** · **`director-cam-right`（推荐！圆角竖窗保留手势）** · **`director-cam-left`** · `circle-right` · `circle-left` · `hidden`。
+**10 种灵动出镜模式（`pipMode`，v2.0 升级单侧防乱跳）**：`full` · `split-bottom` · `top-portrait` · **`center-stage`** · **`director-cam-right`（推荐默认！全片锁定右侧防乱跳）** · **`director-cam-top-right`（v2.0 同侧右上平滑换位）** · `director-cam-left` · `circle-right` · `circle-left` · `hidden`。
 
-**33 个即插即用组件（按 6 大 AI 语义分类，全部接入 JSON 驱动引擎）**：
-- **01 · 开场钩子 & 视觉奇观（`hook_hero`，6 个）**：`ViralSplitOpener` · `PainStrikeCard`（4 变体）· `UglyPPTCrashMockup` · **`CyberHudOverlay`（v1.5 双层赛博全息 HUD）** · **`PixelAdventureStage`（v1.5 8-bit 可动像素游戏舞台）** · **`Orbit3DMatrix`（v1.5 真 3D 透视双层环绕矩阵）**
-- **02 · 对比 PK & 流程拆解（`compare_process`，6 个）**：`CompareVersusCards` · `FlowchartPipeline` · `StepDeckGrid` · `MatrixQuadrant2x2` · `TimelineMilestone` · `DirectorClapperboardFlip`
+**37 个即插即用组件（按 6 大 AI 语义分类，全部接入 JSON 驱动引擎）**：
+- **01 · 开场钩子 & 视觉奇观（`hook_hero`，7 个）**：`ViralSplitOpener` · `PainStrikeCard`（4 变体）· `UglyPPTCrashMockup` · `CyberHudOverlay` · `PixelAdventureStage` · `Orbit3DMatrix` · **`FullBleedRulerWipe`（v2.0 满屏发光拉尺 Before/After 对比）**
+- **02 · 对比 PK & 流程拆解（`compare_process`，9 个）**：`CompareVersusCards` · `FlowchartPipeline` · `StepDeckGrid` · `MatrixQuadrant2x2` · `TimelineMilestone` · `DirectorClapperboardFlip` · **`SculpturalHeroRelay`（v2.0 单物 2.5D 雕塑特写+面包屑接力）** · **`BezierDropShockwave`（v2.0 零抖动抛物线投递+冲击波蜕变）** · **`DualUncroppedDraftCritique`（v2.0 双 3:4 无裁切并排对比+动态红章）**
 - **03 · 数据图表 & 核心指标（`data_metrics`，6 个）**：`AnimatedLineChart` · `BarRaceCompare` · `KpiCounterRoll` · `DonutShareChart` · `StorageProgressCard` · `ScorecardRating`
 - **04 · 观点金句 & 互动叙事（`editorial_story`，6 个）**：`ParagraphHighlightCard` · `QuoteSpotlightCard` · `ChatAIFlowCard` · `NotificationCascadeStack` · `PollQuestionCard` · `PixelRpgDialog`
 - **05 · 代码终端 & 真机演示（`code_device`，5 个）**：`TerminalRunCard` · `CodeDiffViewer` · `LiveCodeToVideoSplit` · `MacStudioFrame` · `PhoneMockupShowcase`
@@ -157,27 +158,28 @@ npm run render:json
 - [x] **v1.1**：新增 5 套实战沉淀的竖屏高质感组件（`ViralSplitOpener`、`NotificationCascadeStack`、`LiveCodeToVideoSplit`、`UglyPPTCrashMockup`、`DirectorClapperboardFlip`），组件总数扩充至 **17 个**
 - [x] **v1.2**：开源 **JSON 驱动全自动渲染引擎**（`JsonStoryboardRenderer` + `validate_plan.py`），零手写 CSS，让 DeepSeek / 豆包 / Cursor 填表即可稳定出片
 - [x] **v1.3**：扩充至 **30 个开源组件 × 8 套视觉风格**（新增折线图/柱状图/KPI/环形图、Mac 显示器与 iPhone 真机壳、四象限/时间轴/打分/投票/Diff/像素复古风）
-- [x] **v1.4（当前版本）**：音频库翻倍升级至 **16 个全场景 CC0 卡点音效 + 4 首防抢词口播 BGM**，官网支持在线一键试听与 JSON 引擎直接调用
-- [ ] **v1.5**：`npx create-jingkecut` 一键脚手架 + 更多 Flow Music 原创音乐扩充
-- [ ] **v1.3**：提供 `npx create-jingkecut` 一键脚手架与完整示例字幕对轨 Demo
+- [x] **v1.4 ~ v1.6**：音频库升级至 **16 个 CC0 音效 + 4 首 BGM**，新增 `aroll-bokeh` 景深融底、`registry/components.json` 6 大语义分类与防限流校验器
+- [x] **v2.0（当前版本）**：彻底根治基础版 4 大观感短板——① **单侧稳态平滑人像**（新增 `director-cam-top-right` + 纯浮点插值 + 校验器防左右乒乓乱跳）；② **2.5D 重点词高亮大字幕**（支持 `emphasis`）；③ **单镜 `tone: "dark"` 光暗翻转**告别惨白单调；④ **`MacStudioFrame` 原生支持 `mediaSrc + zoom/focus` 局部放大**告别整页蚂蚁字；⑤ 上线独立 **[JingkeCut Pro 效果展示与介绍页](https://jingkestudy.cn/pro.html)**
+- [ ] **v2.1**：`npx create-jingkecut` 一键脚手架与更多示例字幕对轨 Demo
 
 欢迎点右上角 ⭐ **Star** 或 **Watch**，第一时间收到新组件更新通知！
 
 ---
 
-## 💎 开源版 vs JingkeCut Pro 全自动流水线
+## 💎 开源版 v2.0 vs JingkeCut Pro 导演工作流
+
+> 👉 **查看 Pro 真实成片定格效果、能力对照与联系方式**：**[https://jingkestudy.cn/pro.html](https://jingkestudy.cn/pro.html)**
 
 本仓库遵循 **MIT 协议永久免费开源**，任何人均可自由学习、二开与商用。
-如果你想直接拥有作者每期在用的**端到端 AI 全自动出片生产线**（无需自己手写分镜与调审美），欢迎了解 Pro 方案：
+如果你想跨越从「80 分清爽能发」到「95~100 分高收藏大片」的审美与效率鸿沟，欢迎了解 Pro 方案：
 
-| 能力维度 | 🆓 JingkeCut 开源版（本仓库） | 🚀 JingkeCut Pro（课程 / 专属会员 / 代剪辑） |
+| 能力维度 | 🆓 JingkeCut 开源版 v2.0（本仓库） | 🚀 JingkeCut Pro（[点击看效果与介绍 ↗](https://jingkestudy.cn/pro.html)） |
 | :--- | :--- | :--- |
-| **12+ 高质感零抖动 Remotion 组件** | ✅ 完整 MIT 源码，持续更新 | ✅ 含开源全部 + 进阶 Pro 变体与每期真实工程源码 |
-| **4 风格 × 8 色组 × 4 画幅引擎** | ✅ 完整开源 | ✅ 完整支持 + 定制频道专属视觉规范 |
-| **私有审美宪法 & AI 导演 Skill** | ❌ 不包含（需自行编排分镜） | ✅ **核心壁垒**：口播自动拆镜、节奏把控、防抖防重叠铁律 |
-| **自动化工具链脚本** | ❌ 不包含 | ✅ 高清网页滑屏实录 + 0 闪帧/0 黑场自动质检 + 一键 4:3/3:4 封面 |
-| **配乐与音效库** | 8 个轻量 CC0 交互音效 | ✅ 75 首分类精选 BGM + 200+ 进阶 SFX + 帧级自动卡点混音模板 |
-| **交付与服务** | GitHub Issue 社区交流 | ✅ 系统实操视频课 / 专属会员答疑 / 高客单代剪辑服务 |
+| **零抖动组件库** | ✅ 37 个高频组件（MIT 源码，含发光拉尺/雕塑接力/抛落冲击波/双废片对比）+ 单侧稳态人像 + 2.5D 重点字幕 | ✅ 含开源全部 + 人物前景抠像背后巨字（Text-Behind-Person）等高阶 Pro 视效套件持续更新 |
+| **审美与导演体系** | 8 风格 × 8 色板 + 单镜光暗翻转 + 基础 AI 指南 | ✅ **核心壁垒**：完整分层导演体系 + 多套大厂级视觉基因，每期换皮绝不撞脸 |
+| **工业化工具链** | SRT 导入 + JSON 校验 + 基础封面脚本 | ✅ 真 30fps 丝滑录屏 + 自动人物前景抠像 + 0 黑帧质检 + 平台友好型真人双封面 |
+| **内容与数据闭环** | 单条视频自动化渲染 | ✅ 账号数据复盘与热点选题反哺，反向优化下一期口播钩子与结构 |
+| **交付与服务** | GitHub Issue 社区交流 | ✅ Pro 工作流实战课 / 专属会员持续更新 / 高客单定制代剪 |
 
 ---
 

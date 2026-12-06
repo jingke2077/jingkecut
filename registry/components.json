@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "2.0.0",
   "description": "JingkeCut AI-Native 6-Category Semantic Component Registry + Parameterized A/B-Roll & Transition Engine. All backdrops, transitions, pacing ratios, and speaker modes are 100% parameter-driven per video and per shot.",
   "backdropModes": {
     "solid": "主题纯色/网格工作台背景（适合纯信息流、暗黑赛博、像素风等强风格世界观）",
@@ -25,8 +25,9 @@
     "split-bottom": "下方 64% 真人 + 上方组件演示（竖屏强对比）",
     "top-portrait": "上方 45% 真人 + 下方总结卡片（收尾/金句）",
     "center-stage": "居中主舞台人像（配合赛博HUD/像素/3D环绕）",
-    "director-cam-right": "右下角 236×310 圆角竖窗导演监视器（推荐！保留手势，告别呆板小圆球）",
-    "director-cam-left": "左下角 236×310 圆角竖窗导演监视器（保留手势）",
+    "director-cam-right": "右下角 236×310 圆角竖窗导演监视器（推荐默认！全片锁定单侧防乱跳，保留手势）",
+    "director-cam-top-right": "右上角 236×310 圆角竖窗导演监视器（与右下同侧上下平滑切换，绝不左右乒乓跳）",
+    "director-cam-left": "左下角 236×310 圆角竖窗导演监视器（仅当右侧被关键图表遮挡时使用，勿与右侧交替横跳）",
     "circle-right": "右下角极简圆窗（克制点缀，单视频最多 1 处）",
     "circle-left": "左下角极简圆窗（克制点缀，严禁反复左右乒乓横移）",
     "hidden": "纯组件全屏展示（无出镜）"
@@ -360,6 +361,42 @@
       "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
       "recommendedPipModes": ["top-portrait", "director-cam-right"],
       "exampleProps": { "title": "评论区回复关键词交流", "steps": ["收藏本期架构图", "评论区聊聊你的剪辑痛点", "关注看下期实战拆解"] }
+    },
+    {
+      "id": "FullBleedRulerWipe",
+      "nameZh": "满屏发光拉尺 Before/After 对比（v2.0）",
+      "category": "hook_hero",
+      "whenToUse": ["前后对比", "丑变美", "优化前后", "拉尺对比", "告别廉价PPT"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["circle-right", "director-cam-right", "hidden"],
+      "exampleProps": { "beforeLabel": "✗ 默认直出 · 廉价 PPT", "afterLabel": "✓ 注入规范 · 高定质感", "sweepStartFrame": 12, "sweepEndFrame": 78 }
+    },
+    {
+      "id": "SculpturalHeroRelay",
+      "nameZh": "单物 2.5D 雕塑特写 + 顶部面包屑接力（v2.0）",
+      "category": "compare_process",
+      "whenToUse": ["三大核心指标", "逐条拆解", "告别拥挤三栏", "分步重点特写"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["director-cam-top-right", "director-cam-right"],
+      "exampleProps": { "framesPerItem": 36, "items": [{ "badge": "01 配色", "title": "高对比色板比例", "bigMetric": "18:1", "desc": "瓷白与炭黑定骨架，单焦点色打记忆点" }] }
+    },
+    {
+      "id": "BezierDropShockwave",
+      "nameZh": "零抖动 GPU 抛物线投递 + 冲击波蜕变（v2.0）",
+      "category": "compare_process",
+      "whenToUse": ["丢进项目", "一键生效", "规则注入", "瞬间变身", "文件拖入"],
+      "supportedAspects": ["16:9", "4:3", "3:4", "9:16"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "chipText": "📄 DESIGN.md", "dropPrompt": "⬇ 直接把规则文件丢进项目 ⬇", "resultTitle": "高定质感界面 · 一次直出" }
+    },
+    {
+      "id": "DualUncroppedDraftCritique",
+      "nameZh": "双 3:4 无裁切并排对比 + 动态红章（v2.0）",
+      "category": "compare_process",
+      "whenToUse": ["真实废片复盘", "双版本对比", "避坑打回", "改版迭代对比"],
+      "supportedAspects": ["16:9", "4:3", "3:4"],
+      "recommendedPipModes": ["director-cam-right", "hidden"],
+      "exampleProps": { "headerTitle": "初版踩坑 vs 精修迭代", "leftLabel": "版本 #01", "rightLabel": "版本 #02", "leftStamp": "✗ 僵硬 · 打回", "rightStamp": "✗ 太干 · 打回" }
     }
   ]
 }

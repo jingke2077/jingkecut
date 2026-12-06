@@ -34,6 +34,10 @@ export type ComponentName =
   | 'CyberHudOverlay'
   | 'PixelAdventureStage'
   | 'Orbit3DMatrix'
+  | 'FullBleedRulerWipe'
+  | 'SculpturalHeroRelay'
+  | 'BezierDropShockwave'
+  | 'DualUncroppedDraftCritique'
   | 'None';
 
 export type BackdropMode = 'solid' | 'aroll-bokeh';
@@ -50,10 +54,14 @@ export type PipMode =
   | 'top-portrait'
   | 'center-stage'
   | 'director-cam-right'
+  | 'director-cam-top-right'
   | 'director-cam-left'
   | 'circle-right'
   | 'circle-left'
   | 'hidden';
+
+export type ShotTone = 'light' | 'dark';
+export type SubtitleTone = 'accent' | 'gold' | 'emerald';
 
 export type SfxName =
   | 'whoosh'
@@ -80,6 +88,8 @@ export interface ShotPlan {
   pipMode: PipMode;
   role?: ShotRole;
   backdrop?: ShotBackdropOverride;
+  /** Optional per-shot light/dark polarity flip to avoid 40s monochrome white fatigue */
+  tone?: ShotTone;
   blurPx?: number;
   transition?: TransitionType;
   transitionFrames?: number;
@@ -96,6 +106,9 @@ export interface SubtitleCue {
   startSec: number;
   endSec: number;
   text: string;
+  /** Optional keyword highlighted with a 2.5D colored pill inside the subtitle bar */
+  emphasis?: string;
+  tone?: SubtitleTone;
 }
 
 export interface PacingTarget {

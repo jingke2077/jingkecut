@@ -86,6 +86,8 @@ def main():
     fps = int(meta.get("fps", 30))
     prev_end = 0.0
     circle_streak = 0
+    prev_pip_side = None
+    side_flips = 0
     aroll_sec = 0.0
     for i, s in enumerate(shots):
         sid = s.get("id", f"shot_{i}")
@@ -105,12 +107,18 @@ def main():
         pip = s.get("pipMode")
         if pip not in valid_pips:
             errors.append(f"[{sid}] 无效 pipMode '{pip}'，可选: {sorted(valid_pips)}")
-        elif pip in ("circle-left", "circle-right"):
-            circle_streak += 1
-            if circle_streak >= 2:
-                warnings.append(f"[{sid}] 连续使用圆形小窗 ({pip}) 容易显得呆板，建议改用 director-cam-right / top-portrait / center-stage")
         else:
-            circle_streak = 0
+            if pip in ("circle-left", "circle-right"):
+                circle_streak += 1
+                if circle_streak >= 2:
+                    warnings.append(f"[{sid}] 连续使用圆形小窗 ({pip}) 容易显得呆板，建议改用 director-cam-right / director-cam-top-right / full")
+            else:
+                circle_streak = 0
+            cur_side = "right" if pip in ("director-cam-right", "director-cam-top-right", "circle-right") else ("left" if pip in ("director-cam-left", "circle-left") else None)
+            if cur_side and prev_pip_side and cur_side != prev_pip_side:
+                side_flips += 1
+            if cur_side:
+                prev_pip_side = cur_side
 
         st, ed = float(s.get("startSec", -1)), float(s.get("endSec", -1))
         if ed <= st:
@@ -137,6 +145,8 @@ def main():
     if "maxAvgShotSec" in pacing_cfg and avg_shot > float(pacing_cfg["maxAvgShotSec"]):
         warnings.append(f"[PACING] 平均每镜 {avg_shot:.1f}s 长于你设定的 maxAvgShotSec={pacing_cfg['maxAvgShotSec']}s")
 
+    if side_flips >= 2:
+        warnings.append(f"[PIP_PINGPONG] 检测到人物小窗左右来回跳动 {side_flips} 次！建议全片锁定单侧（如全程 director-cam-right / director-cam-top-right），仅在需要呼吸感时切回 full")
     for w in warnings:
         print("  [WARN]", w)
 
