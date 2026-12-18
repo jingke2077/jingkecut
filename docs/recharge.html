@@ -265,6 +265,9 @@
   .claude-addon-price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
   .claude-addon-price strong { font-size: 28px; font-weight: 900; color: var(--gold); line-height: 1.1; }
   .claude-addon-price span { font-size: 13.5px; font-weight: 800; color: #F8FAFC; }
+  .claude-addon-note {
+    margin-top: 8px; font-size: 12.5px; font-weight: 800; color: #FDE68A; line-height: 1.5;
+  }
 
   .claude-warranty {
     padding: 18px 20px; border-radius: 16px;
@@ -279,11 +282,18 @@
     background: rgba(255,255,255,0.06); border: 1px dashed rgba(255,255,255,0.22);
     font-size: 12.5px; font-weight: 800; color: #CBD5E1; line-height: 1.6;
   }
+  .claude-fee-note {
+    padding: 10px 14px; border-radius: 12px;
+    background: rgba(245,158,11,0.14); border: 1px solid rgba(251,191,36,0.36);
+    font-size: 12.5px; font-weight: 800; color: #FDE68A; line-height: 1.6;
+  }
   .claude-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .claude-btn {
-    padding: 13px 16px; border-radius: 14px; border: none; font-family: inherit;
+    padding: 12px 14px; border-radius: 14px; border: none; font-family: inherit;
     font-size: 14px; font-weight: 900; cursor: pointer; transition: transform .15s, background .15s;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; line-height: 1.3;
   }
+  .claude-btn-sub { font-size: 11.5px; font-weight: 700; opacity: 0.88; }
   .claude-btn:hover { transform: translateY(-1px); }
   .claude-btn.primary {
     background: linear-gradient(135deg, #4F46E5, #6366F1); color: #FFFFFF;
@@ -404,12 +414,12 @@
 
     <div class="rec-banner is-claude">
       <div class="rec-left">
-        <span class="rec-kicker">🇰🇷 韩国地区 · 一机一IP</span>
+        <span class="rec-kicker">🇰🇷 韩国地区 · 一机一IP · 不包账号</span>
         <div class="rec-title">Claude 海外使用方案 — <em>¥3000 / 月</em></div>
-        <div class="rec-desc">含 Ultra 账号、KYC 服务、韩国家庭网络与电费；可选 Mac mini 租赁（¥600/月，也可自备设备），正常使用 KYC 不限次协助，IP 问题可换号或按天退款。</div>
+        <div class="rec-desc">含 KYC 服务、韩国家庭网络与电费（不包账号）；可选 Mac mini 租赁（¥600/月），也可自备设备（自行运输设备运费约 ¥400 左右）；正常使用 KYC 不限次协助，IP 问题可换号或按天退款。</div>
       </div>
       <div class="rec-foot">
-        <button type="button" class="rec-btn claude-btn-sm" data-buy data-name="Claude 海外使用方案（韩国一机一IP）" data-price="3000" data-official="基础服务费 · 可选 Mac mini 租赁 ¥600/月" data-note="你好，我想咨询 Claude 海外使用方案（韩国一机一IP，基础服务费 ¥3000/月）">扫码咨询 Claude →</button>
+        <button type="button" class="rec-btn claude-btn-sm" data-buy data-name="Claude 海外使用方案（韩国一机一IP）" data-price="3000" data-official="基础服务费 · 不包账号 · 可选 Mac mini 租赁 ¥600/月" data-note="你好，我想咨询 Claude 海外使用方案（韩国一机一IP，基础服务费 ¥3000/月，不包账号）">扫码咨询 Claude →</button>
         <a class="rec-detail-link" href="#claude">查看完整说明 ↓</a>
       </div>
     </div>
@@ -569,28 +579,28 @@
         <div>
           <div class="claude-top-pills">
             <span class="claude-pill">🇰🇷 韩国地区 · 一机一IP</span>
-            <span class="claude-pill violet">账号 · 网络 · 设备环境</span>
+            <span class="claude-pill violet">网络 · 设备环境 · KYC</span>
           </div>
           <h3 class="claude-title">Claude 海外使用方案</h3>
-          <div class="claude-sub">独立真实家庭网络 + 专属设备环境，稳定跑 Claude Ultra</div>
+          <div class="claude-sub">独立真实家庭网络 + 专属设备环境（不包账号，账号需自备）</div>
         </div>
 
         <div class="claude-price-box">
           <div>
-            <span class="claude-fee-badge">基础服务费</span>
+            <span class="claude-fee-badge">基础服务费 · 不包账号</span>
             <div class="claude-price-line">
               <span class="yen">¥</span>
               <span class="num">3000</span>
               <span class="unit">/ 月</span>
             </div>
           </div>
-          <div class="claude-price-note">含 Ultra 账号、KYC 服务、韩国家庭网络与电费，拎包即用。</div>
+          <div class="claude-price-note">含 KYC 服务、韩国家庭网络与电费；<strong>不包账号</strong>（账号需自备）。</div>
         </div>
 
         <div class="claude-inc-grid">
           <div class="claude-inc-item">
-            <span class="claude-inc-ico" aria-hidden="true">👤</span>
-            <strong>Ultra 账号</strong>
+            <span class="claude-inc-ico" aria-hidden="true">⚠️</span>
+            <strong>不包账号</strong>
           </div>
           <div class="claude-inc-item">
             <span class="claude-inc-ico" aria-hidden="true">🛡️</span>
@@ -614,6 +624,7 @@
             <strong>¥600 / 月</strong>
             <span>· 可自行提供设备</span>
           </div>
+          <div class="claude-addon-note">📦 自行运输设备运费约 ¥400 左右</div>
         </div>
 
         <div class="claude-warranty">
@@ -628,9 +639,19 @@
           💡 建议将所有项目同步上传 Git，及时保存项目成果。
         </div>
 
+        <div class="claude-fee-note">
+          ⚠️ 说明：以上费用均<strong>不包账号</strong>；若自行运输设备，运费约 <strong>¥400 左右</strong>。
+        </div>
+
         <div class="claude-actions">
-          <button type="button" class="claude-btn primary" data-buy data-name="Claude 海外使用方案（韩国一机一IP）" data-price="3000" data-official="基础服务费 · 可自备设备" data-note="你好，我想咨询 Claude 海外使用方案（韩国一机一IP，基础服务费 ¥3000/月）">扫码购买 · ¥3000/月</button>
-          <button type="button" class="claude-btn secondary" data-buy data-name="Claude 海外方案 + Mac mini 租赁" data-price="3600" data-official="含基础服务 ¥3000 + 设备租赁 ¥600" data-note="你好，我想咨询 Claude 海外使用方案 + Mac mini 设备租赁（合计 ¥3600/月）">含 Mac mini 租赁 · ¥3600/月</button>
+          <button type="button" class="claude-btn primary" data-buy data-name="Claude 海外使用方案（自备设备）" data-price="3000" data-official="不包账号 · 自行运输设备运费约 ¥400 左右" data-note="你好，我想咨询 Claude 海外使用方案（自备设备，基础服务费 ¥3000/月，不包账号，自运设备运费约 ¥400 左右）">
+            <span>自备设备 · ¥3000/月</span>
+            <span class="claude-btn-sub">不包账号 · 自行运输运费约 ¥400</span>
+          </button>
+          <button type="button" class="claude-btn secondary" data-buy data-name="Claude 海外方案 + Mac mini 租赁" data-price="3600" data-official="基础服务 ¥3000 + 设备租赁 ¥600 · 不包账号" data-note="你好，我想咨询 Claude 海外使用方案 + Mac mini 设备租赁（合计 ¥3600/月，不包账号）">
+            <span>含 Mac mini 租赁 · ¥3600/月</span>
+            <span class="claude-btn-sub">不包账号 · 含设备租赁 ¥600/月</span>
+          </button>
         </div>
       </div>
     </div>
